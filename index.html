@@ -1098,7 +1098,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // بيانات مشروع Firebase الخاصة بشركة ألفا فيت فارما (alpha-vet-app)
         const MANUAL_FIREBASE_CONFIG = {
@@ -1110,7 +1110,6 @@
             appId: "1:553226180596:web:3aaacecfca1ed6bbe68ba1",
             measurementId: "G-5VMSLE4DJY"
         };
-        const MANUAL_SHARED_ROOM_ID = "alpha-vet-pharma-production-v1";
 
         // Default Governorate -> Routes Dictionary
         const DEFAULT_GOVERNORATE_ROUTES = {
@@ -1345,13 +1344,11 @@
         async function initSharedCloudDatabase() {
             try {
                 let firebaseConfig = null;
-                let appId = MANUAL_SHARED_ROOM_ID;
 
                 if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
                     firebaseConfig = MANUAL_FIREBASE_CONFIG;
                 } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     firebaseConfig = JSON.parse(__firebase_config);
-                    if (typeof __app_id !== 'undefined' && __app_id) appId = __app_id;
                 }
 
                 if (!firebaseConfig) {
@@ -1361,7 +1358,8 @@
 
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
-                cloudDb = getFirestore(app);
+                // تفعيل long polling لضمان استقرار الاتصال على Safari والآيفون والأندرويد
+                cloudDb = initializeFirestore(app, { experimentalForceLongPolling: true });
 
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
@@ -1375,9 +1373,9 @@
                     return;
                 }
 
-                cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'alpha_vet_shared_state');
+                // مسار مستند مباشر وبسيط (مجموعة / مستند) متوافق 100% مع قواعد Firestore
+                cloudDocRef = doc(cloudDb, 'alpha_vet_db', 'shared_state');
 
-                // اقرأ البيانات الموجودة على السحابة أولاً حتى لا تمسح التعديلات المحفوظة من أجهزة أخرى
                 const existingSnap = await getDoc(cloudDocRef);
                 if (existingSnap.exists()) {
                     applyRemoteStateSnapshot(existingSnap.data());
@@ -1411,7 +1409,7 @@
                 );
             } catch (err) {
                 console.error('Cloud initialization error:', err);
-                updateCloudIndicatorUI(false, err.code || 'خطأ في الربط');
+                updateCloudIndicatorUI(false, err.code || err.message || 'خطأ في الربط');
             }
         }
 
@@ -1815,7 +1813,6 @@
             }
         }
 
-        // Product Focus Mutual Exclusion with "لا يوجد طلبية"
         function handleProductFocusToggle(changedEl) {
             const noOrderCb = document.getElementById('prodNoOrder');
             const itemCbs = Array.from(document.querySelectorAll('.product-item-cb'));
@@ -1832,7 +1829,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // MANDATORY LIVE GPS CAPTURE (WITH SANDBOX FALLBACK OPTION)
+        // MANDATORY LIVE GPS CAPTURE
         // ---------------------------------------------------------------------
         function setGpsStatusUI(state, message, mapUrl = '', isSimulated = false) {
             const box = document.getElementById('gpsBox');
