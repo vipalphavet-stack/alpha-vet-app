@@ -109,9 +109,12 @@
             </div>
 
             <form id="loginForm" autocomplete="off" class="p-6 sm:p-7 space-y-4">
-                <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-amber-600 text-base shrink-0"></i>
-                    <span>الدخول محمي بكلمة مرور: يرجى إدخال اسم المستخدم وكلمة المرور يدوياً للمتابعة.</span>
+                <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-600 text-base shrink-0"></i>
+                        <span>الدخول محمي بكلمة مرور: أدخل بياناتك للمتابعة.</span>
+                    </div>
+                    <span id="loginCloudBadge" class="text-[10px] bg-amber-200/70 text-amber-900 px-2 py-0.5 rounded-full shrink-0">جاري الربط...</span>
                 </div>
 
                 <div>
@@ -161,9 +164,9 @@
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h1 class="text-lg sm:text-xl font-black tracking-tight">شركة ألفا فيت فارما</h1>
-                                <span id="cloudSyncIndicator" class="text-[10px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+                                <span id="cloudSyncIndicator" class="text-[10px] bg-amber-500/25 text-amber-200 border border-amber-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-cloud"></i>
-                                    <span>مزامنة سحابية نشطة</span>
+                                    <span>محلي / جاري الاتصال</span>
                                 </span>
                             </div>
                             <p class="text-[11px] text-emerald-200 flex items-center gap-1.5 mt-0.5">
@@ -1095,7 +1098,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // بيانات مشروع Firebase الخاصة بشركة ألفا فيت فارما (alpha-vet-app)
         const MANUAL_FIREBASE_CONFIG = {
@@ -1262,6 +1265,7 @@
                 }, { merge: true });
             } catch (err) {
                 console.error('Cloud sync write error:', err);
+                showToast('تعذر الحفظ على السحابة: ' + (err.code || err.message), 'error');
             }
         }
 
@@ -1314,15 +1318,27 @@
             }
         }
 
-        function updateCloudIndicatorUI(isConnected) {
+        function updateCloudIndicatorUI(isConnected, errorText = '') {
             const ind = document.getElementById('cloudSyncIndicator');
-            if (!ind) return;
+            const loginBadge = document.getElementById('loginCloudBadge');
             if (isConnected) {
-                ind.className = 'text-[10px] bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
-                ind.innerHTML = '<i class="fa-solid fa-cloud-check"></i><span>سحابة متصلة</span>';
+                if (ind) {
+                    ind.className = 'text-[10px] bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
+                    ind.innerHTML = '<i class="fa-solid fa-cloud-check"></i><span>سحابة متصلة</span>';
+                }
+                if (loginBadge) {
+                    loginBadge.className = 'text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-extrabold shrink-0';
+                    loginBadge.textContent = 'سحابة متصلة';
+                }
             } else {
-                ind.className = 'text-[10px] bg-amber-500/25 text-amber-200 border border-amber-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
-                ind.innerHTML = '<i class="fa-solid fa-cloud"></i><span>محلي / جاري الاتصال</span>';
+                if (ind) {
+                    ind.className = 'text-[10px] bg-amber-500/25 text-amber-200 border border-amber-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
+                    ind.innerHTML = `<i class="fa-solid fa-cloud"></i><span>${errorText || 'محلي / جاري الاتصال'}</span>`;
+                }
+                if (loginBadge) {
+                    loginBadge.className = 'text-[10px] bg-amber-200/70 text-amber-900 px-2 py-0.5 rounded-full shrink-0';
+                    loginBadge.textContent = errorText || 'محلي';
+                }
             }
         }
 
@@ -1339,7 +1355,7 @@
                 }
 
                 if (!firebaseConfig) {
-                    updateCloudIndicatorUI(false);
+                    updateCloudIndicatorUI(false, 'بدون إعدادات سحابة');
                     return;
                 }
 
@@ -1354,22 +1370,32 @@
                 }
 
                 cloudUser = auth.currentUser;
-                if (!cloudUser) return;
+                if (!cloudUser) {
+                    updateCloudIndicatorUI(false, 'فشل مصادقة السحابة');
+                    return;
+                }
 
                 cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'alpha_vet_shared_state');
+
+                // اقرأ البيانات الموجودة على السحابة أولاً حتى لا تمسح التعديلات المحفوظة من أجهزة أخرى
+                const existingSnap = await getDoc(cloudDocRef);
+                if (existingSnap.exists()) {
+                    applyRemoteStateSnapshot(existingSnap.data());
+                } else {
+                    await setDoc(cloudDocRef, {
+                        users: usersDB,
+                        govRoutes: governorateRoutesDB,
+                        customers: customersDB,
+                        pendingCustomers: pendingCustomersDB,
+                        reports: reportsDB,
+                        periodicReports: periodicReportsDB,
+                        telegram: telegramConfig,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                }
+
                 cloudReady = true;
                 updateCloudIndicatorUI(true);
-
-                await setDoc(cloudDocRef, {
-                    users: usersDB,
-                    govRoutes: governorateRoutesDB,
-                    customers: customersDB,
-                    pendingCustomers: pendingCustomersDB,
-                    reports: reportsDB,
-                    periodicReports: periodicReportsDB,
-                    telegram: telegramConfig,
-                    updatedAt: new Date().toISOString()
-                }, { merge: true });
 
                 onSnapshot(
                     cloudDocRef,
@@ -1380,12 +1406,12 @@
                     },
                     (err) => {
                         console.error('Cloud listener error:', err);
-                        updateCloudIndicatorUI(false);
+                        updateCloudIndicatorUI(false, err.code || 'انقطع الاتصال');
                     }
                 );
             } catch (err) {
                 console.error('Cloud initialization error:', err);
-                updateCloudIndicatorUI(false);
+                updateCloudIndicatorUI(false, err.code || 'خطأ في الربط');
             }
         }
 
