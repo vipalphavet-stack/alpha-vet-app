@@ -364,10 +364,17 @@
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="md:col-span-2">
-                                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                                    اختر العميل من القائمة أو (+ عميل جديد) <span class="text-rose-500">*</span>
+                            <div class="md:col-span-2 space-y-2">
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700">
+                                    ابحث بالاسم أو اختر العميل من القائمة أو (+ عميل جديد) <span class="text-rose-500">*</span>
                                 </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input type="text" id="customerSearchInput" oninput="refreshCustomerDropdown()" placeholder="اكتب للبحث بالاسم... (مثال: عبد، عبدالله، صيدلية، مزرعة)" class="w-full bg-white border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm rounded-xl pr-9 pl-9 py-2.5 focus:ring-2 focus:ring-medical-600 outline-none">
+                                    <button type="button" id="clearCustomerSearchBtn" onclick="clearCustomerSearch()" title="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-600 p-1 text-xs">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
                                 <select id="customerDropdown" required onchange="onCustomerDropdownChange()" class="w-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-medical-600 outline-none">
                                     <option value="">-- اختر العميل --</option>
                                     <option value="__NEW__">+ عميل جديد (يتطلب موافقة الإدارة)</option>
@@ -1545,27 +1552,100 @@
         // ---------------------------------------------------------------------
         // SMART CUSTOMER DATABASE LINKED TO ROUTE (APPROVED CUSTOMERS ONLY)
         // ---------------------------------------------------------------------
+        function normalizeArabicSearchText(str) {
+            return String(str || '')
+                .trim()
+                .toLowerCase()
+                .replace(/[أإآا]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/[\u064B-\u065F]/g, '');
+        }
+
+        function clearCustomerSearch() {
+            const searchInp = document.getElementById('customerSearchInput');
+            if (searchInp) {
+                searchInp.value = '';
+                refreshCustomerDropdown();
+                searchInp.focus();
+            }
+        }
+
         function refreshCustomerDropdown() {
             const gov = getEffectiveGovernorate();
             const route = getEffectiveRoute();
             const custSel = document.getElementById('customerDropdown');
             const countBadge = document.getElementById('routeCustomersCountBadge');
+            const searchInp = document.getElementById('customerSearchInput');
+            const clearBtn = document.getElementById('clearCustomerSearchBtn');
 
-            const matchingCustomers = customersDB.filter(c =>
+            const rawQuery = searchInp ? searchInp.value.trim() : '';
+            const normalizedQuery = normalizeArabicSearchText(rawQuery);
+
+            if (clearBtn) {
+                if (rawQuery.length > 0) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+
+            const routeCustomers = customersDB.filter(c =>
                 c.approved !== false &&
                 (!gov || c.governorate === gov) &&
                 (!route || c.route === route)
             );
 
-            countBadge.textContent = `${matchingCustomers.length} عميل معتمد في هذا الخط`;
+            const matchingCustomers = normalizedQuery
+                ? routeCustomers.filter(c => {
+                    const nameNorm = normalizeArabicSearchText(c.name);
+                    const typeNorm = normalizeArabicSearchText(c.clientType);
+                    const phoneNorm = String(c.phone || '').toLowerCase();
+                    return nameNorm.includes(normalizedQuery) ||
+                        typeNorm.includes(normalizedQuery) ||
+                        phoneNorm.includes(rawQuery.toLowerCase());
+                })
+                : routeCustomers;
 
-            custSel.innerHTML = '<option value="">-- اختر العميل --</option>';
-            matchingCustomers.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c.id;
-                opt.textContent = `${c.name} (${c.clientType})`;
-                custSel.appendChild(opt);
-            });
+            if (normalizedQuery) {
+                countBadge.textContent = `${matchingCustomers.length} نتيجة من أصل ${routeCustomers.length} عميل معتمد`;
+            } else {
+                countBadge.textContent = `${routeCustomers.length} عميل معتمد في هذا الخط`;
+            }
+
+            const previousVal = custSel.value;
+            custSel.innerHTML = '';
+
+            if (matchingCustomers.length > 0) {
+                const placeholderOpt = document.createElement('option');
+                placeholderOpt.value = '';
+                placeholderOpt.textContent = normalizedQuery
+                    ? `-- اختر من العملاء المطابقين (${matchingCustomers.length}) --`
+                    : '-- اختر العميل --';
+                custSel.appendChild(placeholderOpt);
+
+                matchingCustomers.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = `${c.name} (${c.clientType})`;
+                    custSel.appendChild(opt);
+                });
+
+                // Auto-select the first matching result when typing a search query
+                if (normalizedQuery) {
+                    custSel.value = matchingCustomers[0].id;
+                } else if (previousVal && matchingCustomers.some(c => c.id === previousVal)) {
+                    custSel.value = previousVal;
+                }
+            } else {
+                const emptyOpt = document.createElement('option');
+                emptyOpt.value = '';
+                emptyOpt.textContent = normalizedQuery
+                    ? `لا يوجد عميل مطابق لـ "${rawQuery}" — يمكنك إضافة عميل جديد`
+                    : '-- اختر العميل --';
+                custSel.appendChild(emptyOpt);
+
+                if (previousVal === '__NEW__') {
+                    custSel.value = '__NEW__';
+                }
+            }
 
             const newOpt = document.createElement('option');
             newOpt.value = '__NEW__';
@@ -1713,6 +1793,8 @@
         // ---------------------------------------------------------------------
         function resetReportForm(showMsg = false) {
             document.getElementById('visitReportForm').reset();
+            const searchInp = document.getElementById('customerSearchInput');
+            if (searchInp) searchInp.value = '';
             if (currentUser) {
                 document.getElementById('repNameDisplay').value = currentUser.regionTitle
                     ? `${currentUser.fullName} (${currentUser.regionTitle})`
