@@ -213,18 +213,18 @@
         </header>
 
         <!-- Navigation Tabs -->
-        <nav class="max-w-6xl mx-auto px-3 sm:px-5 mt-4">
+        <nav class="max-w-6xl mx-auto px-3 sm:px-5 mt-4 relative z-20">
             <div id="navTabsGrid" class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/80 grid grid-cols-2 gap-1.5">
-                <button id="tabBtnNew" type="button" onclick="switchTab('new')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-brand-600 text-white shadow-md">
+                <button id="tabBtnNew" type="button" onclick="switchTab('new')" class="cursor-pointer select-none flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-brand-600 text-white shadow-md">
                     <i class="fa-solid fa-file-circle-plus"></i>
                     <span>تسجيل زيارة جديدة</span>
                 </button>
-                <button id="tabBtnDashboard" type="button" onclick="switchTab('dashboard')" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100">
+                <button id="tabBtnDashboard" type="button" onclick="switchTab('dashboard')" class="cursor-pointer select-none flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100">
                     <i class="fa-solid fa-chart-line"></i>
                     <span id="tabDashboardLabel">سجل تقاريري</span>
                     <span id="reportsCountBadge" class="bg-brand-100 text-brand-800 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
                 </button>
-                <button id="tabBtnAdmin" type="button" onclick="switchTab('admin')" class="hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100">
+                <button id="tabBtnAdmin" type="button" onclick="switchTab('admin')" class="hidden cursor-pointer select-none flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100">
                     <i class="fa-solid fa-sliders"></i>
                     <span>لوحة الإدارة والرقابة</span>
                     <span id="pendingCustomersNavBadge" class="hidden bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
@@ -1604,6 +1604,16 @@
         }
 
         function switchTab(tabName) {
+            if (!currentUser) {
+                showToast('يرجى تسجيل الدخول أولاً', 'error');
+                return;
+            }
+
+            if (tabName === 'admin' && currentUser.role !== 'admin') {
+                showToast('هذا التبويب متاح لحساب الإدارة فقط', 'error');
+                return;
+            }
+
             const secNew = document.getElementById('sectionNewReport');
             const secDash = document.getElementById('sectionDashboard');
             const secAdmin = document.getElementById('sectionAdminPanel');
@@ -1612,8 +1622,8 @@
             const btnDash = document.getElementById('tabBtnDashboard');
             const btnAdmin = document.getElementById('tabBtnAdmin');
 
-            const activeCls = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-brand-600 text-white shadow-md';
-            const inactiveCls = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100';
+            const activeCls = 'cursor-pointer select-none flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-brand-600 text-white shadow-md';
+            const inactiveCls = 'cursor-pointer select-none flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100';
 
             secNew.classList.add('hidden');
             secDash.classList.add('hidden');
@@ -1621,20 +1631,23 @@
 
             btnNew.className = inactiveCls;
             btnDash.className = inactiveCls;
-            if (!btnAdmin.classList.contains('hidden')) btnAdmin.className = inactiveCls;
+            if (btnAdmin) btnAdmin.className = inactiveCls;
 
             if (tabName === 'new') {
                 secNew.classList.remove('hidden');
                 btnNew.className = activeCls;
+                refreshCustomerDropdown();
             } else if (tabName === 'dashboard') {
                 secDash.classList.remove('hidden');
                 btnDash.className = activeCls;
                 refreshDashboard();
-            } else if (tabName === 'admin' && currentUser?.role === 'admin') {
+            } else if (tabName === 'admin' && currentUser.role === 'admin') {
                 secAdmin.classList.remove('hidden');
-                btnAdmin.className = activeCls;
+                if (btnAdmin) btnAdmin.className = activeCls;
                 refreshAdminPanelViews();
             }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ---------------------------------------------------------------------
@@ -2983,6 +2996,43 @@ ${repLines}
                 </tr>
             `).join('');
         }
+
+        // Expose inline HTML event handlers on window so <script type="module"> functions are always reachable
+        Object.assign(window, {
+            toggleLoginPassword,
+            logoutUser,
+            switchTab,
+            resetReportForm,
+            captureLiveGPS,
+            useFallbackSimulatedGPS,
+            onGovernorateChange,
+            onRouteChange,
+            clearCustomerSearch,
+            refreshCustomerDropdown,
+            onCustomerDropdownChange,
+            handleProductFocusToggle,
+            renderVisitLogTable,
+            clearVisitFilters,
+            exportReportsCSV,
+            approvePendingCustomer,
+            rejectPendingCustomer,
+            generateManualPeriodicReport,
+            sendPeriodicToTelegram,
+            sharePeriodicToWhatsApp,
+            exportPeriodicCSV,
+            saveTelegramSettings,
+            sendTestTelegram,
+            toggleAllNewRepGovs,
+            updateUserPassword,
+            openEditRepGovsModal,
+            closeEditRepGovsModal,
+            saveEditedRepGovs,
+            openDeleteRepConfirmModal,
+            closeDeleteRepModal,
+            onAdminCustGovChange,
+            deleteCustomerRecord,
+            closeSuccessModal
+        });
 
         // Initial Boot: Always starts logged out on Login Screen + Connects Firebase Cloud DB
         window.addEventListener('DOMContentLoaded', () => {
