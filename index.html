@@ -81,11 +81,10 @@
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
     <!-- ===================================================================== -->
-    <!-- SCREEN 1: CLEAN LOGIN SCREEN (USERNAME + PASSWORD + SUBMIT ONLY)       -->
+    <!-- SCREEN 1: STRICT MANDATORY AUTHENTICATION SCREEN                      -->
     <!-- ===================================================================== -->
     <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-900 via-medical-800 to-slate-900">
         <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/15">
-            <!-- Top Corporate Header -->
             <div class="bg-gradient-to-l from-brand-800 via-brand-700 to-medical-800 p-6 text-white text-center">
                 <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-emerald-300 text-3xl mx-auto mb-3 shadow-inner">
                     <i class="fa-solid fa-staff-snake"></i>
@@ -93,7 +92,6 @@
                 <h1 class="text-2xl font-black tracking-tight">شركة ألفا فيت فارما</h1>
                 <p class="text-xs text-emerald-200 mt-1">Alpha Vet Pharma • بوابة تقارير المناديب والإدارة</p>
 
-                <!-- Corporate Management Strip -->
                 <div class="mt-4 pt-3 border-t border-white/15 grid grid-cols-3 gap-1.5 text-[10px]">
                     <div class="bg-black/20 rounded-xl p-1.5">
                         <span class="text-emerald-200 block">المدير العام</span>
@@ -110,8 +108,12 @@
                 </div>
             </div>
 
-            <!-- Clean Login Form Only -->
             <form id="loginForm" autocomplete="off" class="p-6 sm:p-7 space-y-4">
+                <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-600 text-base shrink-0"></i>
+                    <span>الدخول محمي بكلمة مرور: يرجى إدخال اسم المستخدم وكلمة المرور يدوياً للمتابعة.</span>
+                </div>
+
                 <div>
                     <label for="loginUsername" class="block text-sm font-bold text-slate-700 mb-1">
                         <i class="fa-solid fa-user text-brand-600 ml-1"></i> اسم المستخدم <span class="text-rose-500">*</span>
@@ -133,7 +135,7 @@
 
                 <div id="loginErrorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold p-3 rounded-xl flex items-center gap-2">
                     <i class="fa-solid fa-circle-exclamation text-base shrink-0"></i>
-                    <span id="loginErrorText">اسم المستخدم أو كلمة المرور غير صحيحة.</span>
+                    <span id="loginErrorText">اسم المستخدم أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.</span>
                 </div>
 
                 <button type="submit" class="w-full bg-gradient-to-l from-brand-700 to-medical-700 hover:from-brand-800 hover:to-medical-800 active:scale-[0.99] text-white font-extrabold text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2">
@@ -149,33 +151,32 @@
     <!-- ===================================================================== -->
     <div id="mainAppContainer" class="hidden flex-1 pb-16 md:pb-10">
 
-        <!-- Persistent Corporate Header -->
         <header class="bg-gradient-to-l from-brand-900 via-brand-800 to-medical-800 text-white shadow-lg sticky top-0 z-30">
             <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3">
                 <div class="flex flex-wrap items-center justify-between gap-2.5">
-                    <!-- Company Brand -->
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-emerald-300 text-xl shadow-inner shrink-0">
                             <i class="fa-solid fa-staff-snake"></i>
                         </div>
                         <div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <h1 class="text-lg sm:text-xl font-black tracking-tight">شركة ألفا فيت فارما</h1>
-                                <span class="hidden sm:inline-block text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">Alpha Vet Pharma</span>
+                                <span id="cloudSyncIndicator" class="text-[10px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-cloud"></i>
+                                    <span>مزامنة سحابية نشطة</span>
+                                </span>
                             </div>
-                            <p class="text-[11px] text-emerald-200 flex items-center gap-1.5">
+                            <p class="text-[11px] text-emerald-200 flex items-center gap-1.5 mt-0.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                                 <span>نظام المتابعة اللحظية لتقارير الزيارات الميدانية</span>
                             </p>
                         </div>
                     </div>
 
-                    <!-- User Badge + Logout -->
                     <div class="flex items-center gap-2">
                         <div class="bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 flex items-center gap-1.5">
                             <span id="loggedUserBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500 text-white">مندوب</span>
-                            <span id="loggedUserNameDisplay" class="text-xs sm:text-sm font-bold text-white"></span>
-                            <span id="loggedUserRegionDisplay" class="hidden md:inline-block text-[11px] text-emerald-200 border-r border-white/20 pr-2 mr-1"></span>
+                            <span id="loggedUserNameDisplay" class="text-xs sm:text-sm font-bold text-white">تيمور عبدالباري</span>
                         </div>
 
                         <button type="button" onclick="logoutUser()" title="تسجيل الخروج" class="bg-rose-500/25 hover:bg-rose-500/45 text-rose-100 border border-rose-400/30 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
@@ -185,7 +186,6 @@
                     </div>
                 </div>
 
-                <!-- Corporate Leadership Strip -->
                 <div class="mt-2.5 pt-2.5 border-t border-white/15 grid grid-cols-3 gap-2 text-[11px] sm:text-xs">
                     <div class="bg-white/10 rounded-xl px-2.5 py-1.5 flex items-center gap-2">
                         <i class="fa-solid fa-crown text-yellow-300 shrink-0"></i>
@@ -224,15 +224,14 @@
                     <span id="tabDashboardLabel">سجل تقاريري</span>
                     <span id="reportsCountBadge" class="bg-brand-100 text-brand-800 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
                 </button>
-                <button id="tabBtnAdmin" type="button" onclick="switchTab('admin')" class="hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100 relative">
+                <button id="tabBtnAdmin" type="button" onclick="switchTab('admin')" class="hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100">
                     <i class="fa-solid fa-sliders"></i>
-                    <span>لوحة الإدارة والتقارير</span>
-                    <span id="pendingCustomersNavBadge" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+                    <span>لوحة الإدارة والرقابة</span>
+                    <span id="pendingCustomersNavBadge" class="hidden bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
                 </button>
             </div>
         </nav>
 
-        <!-- Main Workspace Container -->
         <main class="max-w-6xl mx-auto px-3 sm:px-5 mt-5">
 
             <!-- =============================================================== -->
@@ -241,7 +240,6 @@
             <section id="sectionNewReport" class="space-y-5">
                 <form id="visitReportForm" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-7 space-y-6">
 
-                    <!-- Section Header -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                         <div>
                             <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
@@ -250,14 +248,13 @@
                                 </span>
                                 نموذج تقرير الزيارة اليومية
                             </h2>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">حدد المحافظة وخط السير والعميل ثم أكّد موقعك الجغرافي (GPS) وأرسل التقرير للإدارة</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">حدد المحافظة المخصصة لك وخط السير والعميل ثم أكّد موقعك الجغرافي (GPS) وأرسل التقرير</p>
                         </div>
                         <button type="button" onclick="resetReportForm(true)" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition">
                             <i class="fa-solid fa-rotate-right ml-1"></i> تفريغ الحقول
                         </button>
                     </div>
 
-                    <!-- Rep Name & Date/Time -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-1.5">
@@ -310,14 +307,14 @@
                         <input type="hidden" id="gpsIsSimulated" value="false">
                     </div>
 
-                    <!-- Dependent Governorate & Route Selector -->
+                    <!-- Governorate & Route Selector -->
                     <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
                                 <i class="fa-solid fa-route text-brand-600"></i>
                                 المحافظة وخط السير
                             </h3>
-                            <span id="repAllowedGovsHint" class="text-[11px] font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-full"></span>
+                            <span id="assignedGovsHint" class="text-[11px] font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-full"></span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -340,7 +337,6 @@
                             </div>
                         </div>
 
-                        <!-- Custom Governorate / Route Inputs -->
                         <div id="customLocationBox" class="hidden grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
                             <div id="customGovWrapper" class="hidden">
                                 <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحافظة (إدخال يدوي) <span class="text-rose-500">*</span></label>
@@ -353,31 +349,39 @@
                         </div>
                     </div>
 
-                    <!-- Smart Customer Database Selector + '+ عميل جديد' (Requires Admin Approval) -->
+                    <!-- Approved Customer Database Selector + Search + '+ عميل جديد' -->
                     <div class="bg-medical-50/60 border border-medical-100 rounded-2xl p-4 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
-                                <i class="fa-solid fa-hospital-user text-medical-700"></i>
-                                قاعدة بيانات العملاء المعتمدين المرتبطة بخط السير
-                            </h3>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hospital-user text-medical-700"></i>
+                                    قاعدة بيانات العملاء المعتمدين في خط السير
+                                </h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">أي عميل جديد تضيفه يُرسل للإدارة للمراجعة والاعتماد قبل إضافته للقائمة الدائمة</p>
+                            </div>
                             <span id="routeCustomersCountBadge" class="text-xs font-bold bg-medical-100 text-medical-800 px-2.5 py-0.5 rounded-full">0 عميل معتمد في هذا الخط</span>
                         </div>
 
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                <i class="fa-solid fa-magnifying-glass text-medical-600 ml-1"></i> بحث سريع في العملاء المعتمدين بالاسم أو الهاتف
+                            </label>
+                            <div class="relative">
+                                <input type="text" id="customerSearchInput" oninput="refreshCustomerDropdown()" placeholder="ابحث باسم العميل أو رقم التليفون..." class="w-full bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2.5 pl-10 focus:ring-2 focus:ring-medical-600 outline-none">
+                                <button type="button" onclick="clearCustomerSearch()" title="مسح البحث" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="md:col-span-2 space-y-2">
-                                <label class="block text-xs sm:text-sm font-bold text-slate-700">
-                                    ابحث بالاسم أو اختر العميل من القائمة أو (+ عميل جديد) <span class="text-rose-500">*</span>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                                    اختر العميل المعتمد أو (+ عميل جديد) <span class="text-rose-500">*</span>
                                 </label>
-                                <div class="relative">
-                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                    <input type="text" id="customerSearchInput" oninput="refreshCustomerDropdown()" placeholder="اكتب للبحث بالاسم... (مثال: عبد، عبدالله، صيدلية، مزرعة)" class="w-full bg-white border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm rounded-xl pr-9 pl-9 py-2.5 focus:ring-2 focus:ring-medical-600 outline-none">
-                                    <button type="button" id="clearCustomerSearchBtn" onclick="clearCustomerSearch()" title="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-600 p-1 text-xs">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
                                 <select id="customerDropdown" required onchange="onCustomerDropdownChange()" class="w-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-medical-600 outline-none">
                                     <option value="">-- اختر العميل --</option>
-                                    <option value="__NEW__">+ عميل جديد (يتطلب موافقة الإدارة)</option>
+                                    <option value="__NEW__">+ عميل جديد</option>
                                 </select>
                             </div>
 
@@ -389,15 +393,13 @@
                             </div>
                         </div>
 
-                        <!-- New Customer Name Input -->
                         <div id="newCustomerNameWrapper" class="hidden pt-2 border-t border-medical-200/70 space-y-2">
                             <label class="block text-xs sm:text-sm font-extrabold text-medical-800">
-                                <i class="fa-solid fa-user-plus ml-1"></i> اسم العميل الجديد <span class="text-rose-500">*</span>
+                                <i class="fa-solid fa-user-plus ml-1"></i> اسم العميل الجديد (يُرفع للإدارة لاعتماده) <span class="text-rose-500">*</span>
                             </label>
                             <input type="text" id="newCustomerNameInput" placeholder="مثال: صيدلية د. محمود البيطرية / مزرعة النور" class="w-full bg-white border-2 border-medical-600 text-slate-900 font-bold text-sm sm:text-base rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-medical-600 outline-none">
-                            <p class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                <i class="fa-solid fa-clock text-amber-600"></i>
-                                <span>سيتم إرسال العميل الجديد إلى صفحة الإدارة للموافقة عليه واعتماده في قائمة العملاء.</span>
+                            <p class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-hourglass-half ml-1"></i> ملاحظة: سيتم تسجيل الزيارة باسم هذا العميل فوراً، وإرسال بيانات العميل لانتظار موافقة الإدارة قبل إضافته للقائمة المعتمدة.
                             </p>
                         </div>
                     </div>
@@ -499,57 +501,57 @@
                         </div>
                     </div>
 
-                    <!-- Veterinary Product Categories (Including اضافات أعلاف & لا يوجد طلبية) -->
+                    <!-- Veterinary Product Categories -->
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-2">
                             <i class="fa-solid fa-capsules text-brand-600 ml-1"></i> الأصناف البيطرية (اختيار متعدد)
                         </label>
                         <div class="flex flex-wrap gap-2">
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodAntibiotics" value="مضادات حيوية" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodAntibiotics" value="مضادات حيوية" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodAntibiotics" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     مضادات حيوية
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodVitamins" value="فيتامينات وأملاح" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodVitamins" value="فيتامينات وأملاح" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodVitamins" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     فيتامينات وأملاح
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodAntitoxins" value="مضادات سموم" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodAntitoxins" value="مضادات سموم" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodAntitoxins" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     مضادات سموم
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodDisinfectants" value="مطهرات" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodDisinfectants" value="مطهرات" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodDisinfectants" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     مطهرات
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodVaccines" value="لقاحات" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodVaccines" value="لقاحات" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodVaccines" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     لقاحات
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodParamedical" value="باراميديكال" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodParamedical" value="باراميديكال" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodParamedical" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     باراميديكال
                                 </label>
                             </div>
                             <div>
-                                <input type="checkbox" name="productFocus" id="prodFeedAdditives" value="اضافات أعلاف" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
+                                <input type="checkbox" name="productFocus" id="prodFeedAdditives" value="اضافات أعلاف" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox product-item-cb">
                                 <label for="prodFeedAdditives" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     اضافات أعلاف
                                 </label>
                             </div>
                             <div>
                                 <input type="checkbox" name="productFocus" id="prodNoOrder" value="لا يوجد طلبية" onchange="handleProductFocusToggle(this)" class="hidden pill-checkbox">
-                                <label for="prodNoOrder" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50/60 text-rose-800 hover:bg-rose-100 cursor-pointer transition font-bold text-xs sm:text-sm">
+                                <label for="prodNoOrder" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50/60 hover:bg-amber-100/70 cursor-pointer transition font-bold text-xs sm:text-sm">
                                     لا يوجد طلبية
                                 </label>
                             </div>
@@ -601,7 +603,6 @@
             <!-- =============================================================== -->
             <section id="sectionDashboard" class="hidden space-y-5">
 
-                <!-- Privacy Scope Banner -->
                 <div class="bg-gradient-to-l from-brand-900 to-medical-800 text-white px-4 py-3 rounded-2xl flex items-center justify-between text-xs sm:text-sm shadow-sm">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-shield-halved text-emerald-300 text-base"></i>
@@ -632,7 +633,6 @@
                 <!-- Filters & Export Bar -->
                 <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-                        <!-- Admin Only Rep Filter -->
                         <select id="filterRepSelect" onchange="renderVisitLogTable()" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold rounded-xl px-3 py-2.5 outline-none">
                             <option value="ALL">كل المناديب</option>
                         </select>
@@ -659,7 +659,6 @@
                         </button>
                     </div>
 
-                    <!-- Admin Export CSV/Excel Button -->
                     <div id="adminExportBar" class="hidden w-full lg:w-auto flex justify-end">
                         <button type="button" onclick="exportReportsCSV()" class="w-full lg:w-auto bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-excel text-emerald-400"></i>
@@ -691,35 +690,35 @@
             </section>
 
             <!-- =============================================================== -->
-            <!-- TAB 3: ADMIN PANEL                                              -->
+            <!-- TAB 3: ADMIN PANEL (APPROVALS, PERIODIC REPORTS, REPS & GOVS)   -->
             <!-- =============================================================== -->
             <section id="sectionAdminPanel" class="hidden space-y-6">
 
-                <!-- 0. Pending Customers Added by Sales Reps (Requires Admin Approval) -->
-                <div id="pendingCustomersSection" class="bg-amber-50/70 rounded-3xl shadow-sm border-2 border-amber-300 p-5 sm:p-7 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-amber-200/80">
+                <!-- 0. Pending New Customers Approval Queue -->
+                <div class="bg-white rounded-3xl shadow-sm border-2 border-amber-200 p-5 sm:p-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-100">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
                                 <i class="fa-solid fa-user-clock"></i>
                             </div>
                             <div>
                                 <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
                                     <span>عملاء جدد أضافهم المناديب (بانتظار موافقة الإدارة)</span>
-                                    <span id="pendingCustomersCountPill" class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">0</span>
+                                    <span id="pendingCustomersCountPill" class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">0</span>
                                 </h2>
-                                <p class="text-xs text-slate-600">أي عميل يضيفه المندوب يُعرض هنا للموافقة عليه واعتماده في قائمة العملاء</p>
+                                <p class="text-xs text-slate-500 mt-0.5">يُضاف العميل إلى قائمة العملاء المعتمدة لخط السير فور الضغط على «موافقة واعتماد»</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto bg-white border border-amber-200 rounded-2xl">
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
                         <table class="w-full text-right border-collapse">
                             <thead>
-                                <tr class="bg-amber-100/70 text-slate-800 text-xs font-extrabold border-b border-amber-200">
-                                    <th class="py-3 px-4">اسم العميل المقترح</th>
+                                <tr class="bg-amber-50/80 text-slate-800 text-xs font-extrabold border-b border-amber-200">
+                                    <th class="py-3 px-4">اسم العميل الجديد</th>
                                     <th class="py-3 px-4">المحافظة / خط السير</th>
                                     <th class="py-3 px-4">التصنيف والهاتف</th>
-                                    <th class="py-3 px-4">أضيف بواسطة</th>
+                                    <th class="py-3 px-4">أضافه المندوب</th>
                                     <th class="py-3 px-4 text-center">قرار الإدارة</th>
                                 </tr>
                             </thead>
@@ -728,51 +727,59 @@
                     </div>
                 </div>
 
-                <!-- 1. Automated Periodic Reports (Daily / Weekly / Monthly) -->
+                <!-- 0.5 Automated Periodic Reports (Daily / Weekly / Monthly) -->
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-brand-700 flex items-center justify-center text-2xl">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl">
                                 <i class="fa-solid fa-calendar-check"></i>
                             </div>
                             <div>
                                 <h2 class="text-lg font-black text-slate-800">التقارير الدورية التلقائية (يومي / أسبوعي / شهري)</h2>
-                                <p class="text-xs text-slate-500">توليد تلقائي للتقرير بمجرد انتهاء اليوم أو الأسبوع أو الشهر مع إرسال تيليجرام ومشاركة واتساب وتصدير Excel</p>
+                                <p class="text-xs text-slate-500 mt-0.5">توليد ملخص دوري شامل مع إمكانية الإرسال عبر تيليجرام، مشاركة واتساب، أو تصدير Excel</p>
                             </div>
                         </div>
+
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="generateManualPeriodicReport('daily')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-bolt"></i>
-                                <span>توليد تقرير يومي</span>
-                            </button>
-                            <button type="button" onclick="generateManualPeriodicReport('weekly')" class="bg-medical-700 hover:bg-medical-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-calendar-week"></i>
-                                <span>توليد تقرير أسبوعي</span>
-                            </button>
-                            <button type="button" onclick="generateManualPeriodicReport('monthly')" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-calendar-days"></i>
-                                <span>توليد تقرير شهري</span>
+                            <select id="periodicPeriodSelect" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3 py-2.5 outline-none">
+                                <option value="daily">تقرير يومي (اليوم)</option>
+                                <option value="weekly">تقرير أسبوعي (آخر 7 أيام)</option>
+                                <option value="monthly">تقرير شهري (الشهر الحالي)</option>
+                            </select>
+                            <button type="button" onclick="generateManualPeriodicReport()" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>توليد التقرير الآن</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto border border-slate-200 rounded-2xl max-h-80 overflow-y-auto">
-                        <table class="w-full text-right border-collapse">
-                            <thead class="sticky top-0 bg-slate-100 z-10">
-                                <tr class="text-slate-700 text-xs font-extrabold border-b border-slate-200">
-                                    <th class="py-3 px-4">نوع التقرير</th>
-                                    <th class="py-3 px-4">الفترة</th>
-                                    <th class="py-3 px-4">الإحصائيات (زيارات / طلبيات / تحصيل)</th>
-                                    <th class="py-3 px-4">المصدر</th>
-                                    <th class="py-3 px-4 text-center">الإجراءات</th>
-                                </tr>
-                            </thead>
-                            <tbody id="periodicReportsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-                        </table>
+                    <div id="latestPeriodicReportCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span id="periodicBadge" class="text-[11px] font-extrabold bg-brand-100 text-brand-800 px-2.5 py-0.5 rounded-full">ملخص دوري</span>
+                                <h3 id="periodicTitle" class="text-sm sm:text-base font-black text-slate-800 mt-1">لم يتم توليد تقرير دوري بعد</h3>
+                                <p id="periodicMeta" class="text-[11px] text-slate-500"></p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="btnSendPeriodicTg" onclick="sendPeriodicToTelegram()" class="hidden bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-brands fa-telegram"></i>
+                                    <span>إرسال لتيليجرام</span>
+                                </button>
+                                <button type="button" id="btnSharePeriodicWa" onclick="sharePeriodicToWhatsApp()" class="hidden bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>مشاركة واتساب</span>
+                                </button>
+                                <button type="button" id="btnExportPeriodicCsv" onclick="exportPeriodicCSV()" class="hidden bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                                    <span>تصدير Excel</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="periodicSummaryText" class="font-sans text-xs sm:text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto">اضغط «توليد التقرير الآن» لإنشاء ملخص دوري فوري من التقارير المسجلة.</pre>
                     </div>
                 </div>
 
-                <!-- 2. Telegram Bot Instant Notification Settings -->
+                <!-- 1. Telegram Bot Instant Notification Settings -->
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="flex items-center gap-3">
@@ -814,14 +821,14 @@
                     </div>
                 </div>
 
-                <!-- 3. Sales Reps, Multi-Governorate Assignment & Passwords Management -->
+                <!-- 2. Sales Reps, Region/Title, Multi-Governorate Assignment & Passwords -->
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
                     <div class="pb-3 border-b border-slate-100">
                         <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-users-gear text-brand-600"></i>
-                            إدارة حسابات المناديب وتخصيص المحافظات (اختيار متعدد)
+                            إدارة حسابات المناديب وتخصيص المحافظات وكلمات المرور
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">إضافة مناديب بالاسم والمنطقة/الصفة وبيانات الدخول، تخصيص محافظة أو أكثر، تعديل كلمة المرور، أو الحذف مع الاحتفاظ بالسجل التاريخي</p>
+                        <p class="text-xs text-slate-500 mt-0.5">أضف مناديب، خصص لهم محافظة أو أكثر (اختيار متعدد)، عدّل الصلاحيات أو كلمات المرور، واحذف أي حساب مع الحفاظ على سجل تقاريره التاريخية</p>
                     </div>
 
                     <form id="addRepForm" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
@@ -831,34 +838,35 @@
                                 <input type="text" id="newRepFullName" required placeholder="مثال: كريم حسن علي" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">المنطقة / الصفة الوظيفية <span class="text-rose-500">*</span></label>
-                                <input type="text" id="newRepRegionTitle" required placeholder="مثال: مندوب مبيعات قطاع الدلتا" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">المنطقة / الصفة الوظيفية</label>
+                                <input type="text" id="newRepRegionTitle" placeholder="مثال: مندوب دلتا / البحيرة" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم <span class="text-rose-500">*</span></label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم (Username) <span class="text-rose-500">*</span></label>
                                 <input type="text" id="newRepUsername" required dir="ltr" placeholder="karim" class="w-full text-right bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور <span class="text-rose-500">*</span></label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور (Password) <span class="text-rose-500">*</span></label>
                                 <input type="text" id="newRepPassword" required dir="ltr" placeholder="1234" class="w-full text-right bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="text-xs font-extrabold text-slate-700">
-                                    <i class="fa-solid fa-map-marked-alt text-brand-600 ml-1"></i>
-                                    المحافظات المخصصة للمندوب (اختيار محافظة واحدة أو أكثر):
+                        <div class="pt-2 border-t border-slate-200/80">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <label class="text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-map-location-dot text-brand-600 ml-1"></i> المحافظات المخصصة للمندوب (اختيار محافظة أو أكثر):
                                 </label>
-                                <button type="button" onclick="toggleAllNewRepGovs()" class="text-[11px] font-bold text-medical-700 hover:underline">تحديد / إلغاء الكل</button>
+                                <button type="button" onclick="toggleAllNewRepGovs()" class="text-[11px] font-bold text-medical-700 hover:underline">
+                                    تحديد / إلغاء تحديد الكل
+                                </button>
                             </div>
                             <div id="newRepGovsContainer" class="flex flex-wrap gap-2"></div>
                         </div>
 
                         <div class="flex justify-end">
-                            <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                            <button type="submit" class="w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-user-plus"></i>
-                                <span>إضافة المندوب</span>
+                                <span>إضافة حساب المندوب</span>
                             </button>
                         </div>
                     </form>
@@ -867,10 +875,11 @@
                         <table class="w-full text-right border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-700 text-xs font-extrabold border-b border-slate-200">
-                                    <th class="py-3 px-4">الاسم والمنطقة/الصفة</th>
+                                    <th class="py-3 px-4">الاسم والمنطقة</th>
                                     <th class="py-3 px-4">اسم المستخدم</th>
-                                    <th class="py-3 px-4">كلمة المرور</th>
                                     <th class="py-3 px-4">المحافظات المخصصة</th>
+                                    <th class="py-3 px-4">كلمة المرور</th>
+                                    <th class="py-3 px-4">الصلاحية</th>
                                     <th class="py-3 px-4 text-center">إجراءات</th>
                                 </tr>
                             </thead>
@@ -879,56 +888,50 @@
                     </div>
                 </div>
 
-                <!-- 4. Governorates & Routes Management -->
+                <!-- 2.5 Governorates & Routes Management -->
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
                     <div class="pb-3 border-b border-slate-100">
                         <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-map-location-dot text-brand-600"></i>
-                            إدارة المحافظات والمناطق / خطوط السير الجديدة
+                            <i class="fa-solid fa-map-pin text-brand-600"></i>
+                            إدارة المحافظات وخطوط السير
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">أضف محافظات جديدة بالكامل أو أضف خطوط سير جديدة داخل أي محافظة لتظهر فوراً في قوائم الاختيار</p>
+                        <p class="text-xs text-slate-500 mt-0.5">إضافة محافظة جديدة أو إضافة خط سير جديد داخل أي محافظة لتظهر في النظام مباشرة</p>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <!-- Add New Governorate -->
-                        <form id="addGovernorateForm" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">
-                                <i class="fa-solid fa-city text-brand-600 ml-1"></i> إضافة محافظة جديدة بالكامل
-                            </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <form id="addGovForm" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">إضافة محافظة جديدة</h3>
                             <div class="flex gap-2">
                                 <input type="text" id="newGovNameInput" required placeholder="مثال: محافظة كفر الشيخ" class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
                                 <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shrink-0">
-                                    + إضافة محافظة
+                                    إضافة محافظة
                                 </button>
                             </div>
                         </form>
 
-                        <!-- Add New Route to Any Governorate -->
                         <form id="addRouteForm" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">
-                                <i class="fa-solid fa-road text-medical-700 ml-1"></i> إضافة خط سير / منطقة داخل محافظة
-                            </h3>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">إضافة خط سير داخل محافظة</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <select id="addRouteGovSelect" class="bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold outline-none"></select>
-                                <input type="text" id="newRouteNameInput" required placeholder="اسم خط السير الجديد" class="bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold outline-none focus:ring-2 focus:ring-medical-600">
-                                <button type="submit" class="bg-medical-700 hover:bg-medical-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
-                                    + إضافة خط سير
+                                <select id="routeTargetGovSelect" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2.5 text-xs font-bold outline-none"></select>
+                                <input type="text" id="newRouteNameInput" required placeholder="اسم خط السير الجديد" class="bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-medical-600">
+                                <button type="submit" class="bg-medical-700 hover:bg-medical-800 text-white font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl transition">
+                                    إضافة خط السير
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <div id="govRoutesOverviewGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-1"></div>
+                    <div id="govRoutesOverviewGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1"></div>
                 </div>
 
-                <!-- 5. Route-Linked Customer Database Management -->
+                <!-- 3. Approved Route-Linked Customer Database Management -->
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-4">
                     <div class="pb-3 border-b border-slate-100">
                         <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-address-book text-medical-700"></i>
-                            قاعدة بيانات العملاء المعتمدين والمرتبطين بخطوط السير
+                            قاعدة بيانات العملاء المعتمدين المرتبطة بخطوط السير
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">إضافة أو حذف العملاء المعتمدين حسب المحافظة وخط السير لتظهر في قائمة الاختيار السريع للمناديب</p>
+                        <p class="text-xs text-slate-500 mt-0.5">إضافة أو حذف العملاء المعتمدين حسب المحافظة وخط السير</p>
                     </div>
 
                     <form id="adminAddCustomerForm" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
@@ -962,7 +965,7 @@
                         <div>
                             <button type="submit" class="w-full bg-medical-700 hover:bg-medical-800 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i>
-                                <span>حفظ العميل</span>
+                                <span>حفظ واعتماد العميل</span>
                             </button>
                         </div>
                     </form>
@@ -990,56 +993,50 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL: EDIT REP ASSIGNED GOVERNORATES (MULTI-SELECT)                  -->
+    <!-- MODAL: EDIT REPRESENTATIVE GOVERNORATES                               -->
     <!-- ===================================================================== -->
     <div id="editRepGovsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-gradient-to-l from-brand-800 to-medical-800 p-4 text-white flex items-center justify-between">
-                <h3 class="text-base font-black flex items-center gap-2">
-                    <i class="fa-solid fa-map-marked-alt text-emerald-300"></i>
-                    <span>تخصيص المحافظات للمندوب</span>
-                </h3>
-                <button type="button" onclick="closeEditRepGovsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+            <div class="bg-gradient-to-l from-brand-800 to-medical-700 p-4 text-white flex items-center justify-between">
+                <h3 class="text-base font-black">تعديل المحافظات المخصصة للمندوب</h3>
+                <button type="button" onclick="closeEditRepGovsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
-                <div>
-                    <span class="text-xs text-slate-500 block">المندوب:</span>
-                    <strong id="editRepGovsName" class="text-base font-extrabold text-slate-800"></strong>
-                </div>
-                <div class="space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">اختر المحافظات المسموح ظهورها في شاشة المندوب:</label>
-                    <div id="editRepGovsCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1"></div>
-                </div>
-                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="closeEditRepGovsModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">إلغاء</button>
-                    <button type="button" onclick="saveEditedRepGovs()" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800">حفظ التخصيص</button>
+                <p id="editRepModalName" class="text-sm font-extrabold text-slate-800"></p>
+                <div id="editRepGovsCheckboxes" class="flex flex-wrap gap-2"></div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeEditRepGovsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl">إلغاء</button>
+                    <button type="button" onclick="saveEditedRepGovs()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl">حفظ التخصيص</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL: CONFIRM REP DELETION (PRESERVING HISTORICAL REPORTS)           -->
+    <!-- MODAL: CONFIRM DELETE REPRESENTATIVE (PRESERVES HISTORICAL REPORTS)   -->
     <!-- ===================================================================== -->
-    <div id="confirmDeleteRepModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div id="deleteRepConfirmModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-rose-600 p-4 text-white flex items-center gap-2.5">
-                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-                <h3 class="text-base font-black">تأكيد حذف حساب المندوب</h3>
+            <div class="bg-rose-600 p-4 text-white flex items-center justify-between">
+                <h3 class="text-base font-black flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>تأكيد حذف حساب المندوب</span>
+                </h3>
+                <button type="button" onclick="closeDeleteRepModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <div class="p-5 space-y-4">
-                <p class="text-sm font-bold text-slate-800">
-                    هل أنت متأكد من حذف حساب المندوب <span id="deleteRepTargetName" class="text-rose-600 font-black"></span> بعد انتهاء عمله أو مأموريته؟
-                </p>
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-bold text-emerald-900 flex items-start gap-2">
-                    <i class="fa-solid fa-database text-emerald-600 mt-0.5"></i>
-                    <span>سيتم حذف حساب المندوب مع <strong>الاحتفاظ بكامل سجل تقاريره التاريخية</strong> في قاعدة بيانات الإدارة.</span>
+                <p id="deleteRepConfirmText" class="text-sm font-bold text-slate-700 leading-relaxed"></p>
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold p-3 rounded-xl">
+                    <i class="fa-solid fa-shield-check text-emerald-600 ml-1"></i>
+                    سيتم حذف حساب الدخول فقط مع الاحتفاظ الكامل بجميع تقاريره التاريخية في سجل الإدارة.
                 </div>
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeDeleteRepModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">تراجع</button>
-                    <button type="button" id="confirmDeleteRepBtn" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">تأكيد الحذف والاحتفاظ بالسجل</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDeleteRepModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl">تراجع</button>
+                    <button type="button" id="confirmDeleteRepBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl">تأكيد الحذف</button>
                 </div>
             </div>
         </div>
@@ -1093,10 +1090,26 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC & DATA STORE                                        -->
+    <!-- APPLICATION LOGIC & FIREBASE CLOUD SYNC STORE                         -->
     <!-- ===================================================================== -->
-    <script>
-        // 1. Default Governorate -> Routes Dictionary (Extensible dynamically by Admin)
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // بيانات مشروع Firebase الخاصة بشركة ألفا فيت فارما (alpha-vet-app)
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyByq_rfyiHnLCdGDd461CoJYsiQhiCQMpw",
+            authDomain: "alpha-vet-app.firebaseapp.com",
+            projectId: "alpha-vet-app",
+            storageBucket: "alpha-vet-app.firebasestorage.app",
+            messagingSenderId: "553226180596",
+            appId: "1:553226180596:web:3aaacecfca1ed6bbe68ba1",
+            measurementId: "G-5VMSLE4DJY"
+        };
+        const MANUAL_SHARED_ROOM_ID = "alpha-vet-pharma-production-v1";
+
+        // Default Governorate -> Routes Dictionary
         const DEFAULT_GOVERNORATE_ROUTES = {
             "محافظة البحيرة": [
                 "أبو المطامير",
@@ -1130,18 +1143,16 @@
             ]
         };
 
-        // Persistent Data Keys (Never stores active login session so login is always required)
         const STORAGE_KEYS = {
-            USERS: 'avp_clean_users_v1',
-            GOV_ROUTES: 'avp_clean_gov_routes_v1',
-            CUSTOMERS: 'avp_clean_customers_v1',
-            PENDING_CUSTOMERS: 'avp_clean_pending_customers_v1',
-            REPORTS: 'avp_clean_reports_v1',
-            PERIODIC_REPORTS: 'avp_clean_periodic_reports_v1',
-            TELEGRAM: 'avp_clean_telegram_v1'
+            USERS: 'avp_cloud_users_v1',
+            GOV_ROUTES: 'avp_cloud_gov_routes_v1',
+            CUSTOMERS: 'avp_cloud_customers_v1',
+            PENDING_CUSTOMERS: 'avp_cloud_pending_customers_v1',
+            REPORTS: 'avp_cloud_reports_v1',
+            PERIODIC_REPORTS: 'avp_cloud_periodic_reports_v1',
+            TELEGRAM: 'avp_cloud_telegram_v1'
         };
 
-        // Default Users
         const DEFAULT_USERS = [
             {
                 id: 'u_admin',
@@ -1163,10 +1174,8 @@
             }
         ];
 
-        // Approved Customers starts empty; any new customer added by a rep requires Admin approval first
         const DEFAULT_CUSTOMERS = [];
 
-        // Application Runtime State (currentUser is ALWAYS null on page load)
         let governorateRoutesDB = {};
         let usersDB = [];
         let customersDB = [];
@@ -1176,6 +1185,14 @@
         let telegramConfig = { enabled: false, botToken: '', chatId: '' };
         let currentUser = null;
         let editingRepId = null;
+        let pendingDeleteRepId = null;
+        let activePeriodicReport = null;
+
+        let cloudDb = null;
+        let cloudUser = null;
+        let cloudDocRef = null;
+        let cloudReady = false;
+        let applyingRemoteSnapshot = false;
 
         function loadPersistedDatabases() {
             try {
@@ -1199,6 +1216,7 @@
 
                 const pr = localStorage.getItem(STORAGE_KEYS.PERIODIC_REPORTS);
                 periodicReportsDB = pr ? JSON.parse(pr) : [];
+                if (periodicReportsDB.length > 0) activePeriodicReport = periodicReportsDB[0];
 
                 const t = localStorage.getItem(STORAGE_KEYS.TELEGRAM);
                 telegramConfig = t ? JSON.parse(t) : { enabled: false, botToken: '', chatId: '' };
@@ -1214,29 +1232,171 @@
             }
         }
 
-        function persistGovRoutes() {
-            try { localStorage.setItem(STORAGE_KEYS.GOV_ROUTES, JSON.stringify(governorateRoutesDB)); } catch (e) {}
-        }
-        function persistUsers() {
-            try { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersDB)); } catch (e) {}
-        }
-        function persistCustomers() {
-            try { localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(customersDB)); } catch (e) {}
-        }
-        function persistPendingCustomers() {
-            try { localStorage.setItem(STORAGE_KEYS.PENDING_CUSTOMERS, JSON.stringify(pendingCustomersDB)); } catch (e) {}
-        }
-        function persistReports() {
-            try { localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reportsDB)); } catch (e) {}
-        }
-        function persistPeriodicReports() {
-            try { localStorage.setItem(STORAGE_KEYS.PERIODIC_REPORTS, JSON.stringify(periodicReportsDB)); } catch (e) {}
-        }
-        function persistTelegram() {
-            try { localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(telegramConfig)); } catch (e) {}
+        function saveLocalCacheOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.GOV_ROUTES, JSON.stringify(governorateRoutesDB));
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersDB));
+                localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(customersDB));
+                localStorage.setItem(STORAGE_KEYS.PENDING_CUSTOMERS, JSON.stringify(pendingCustomersDB));
+                localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reportsDB));
+                localStorage.setItem(STORAGE_KEYS.PERIODIC_REPORTS, JSON.stringify(periodicReportsDB));
+                localStorage.setItem(STORAGE_KEYS.TELEGRAM, JSON.stringify(telegramConfig));
+            } catch (e) {}
         }
 
-        // Toast Helper
+        async function syncAllStateToCloud() {
+            saveLocalCacheOnly();
+            if (applyingRemoteSnapshot) return;
+            if (!cloudReady || !cloudUser || !cloudDocRef) return;
+
+            try {
+                await setDoc(cloudDocRef, {
+                    users: usersDB,
+                    govRoutes: governorateRoutesDB,
+                    customers: customersDB,
+                    pendingCustomers: pendingCustomersDB,
+                    reports: reportsDB,
+                    periodicReports: periodicReportsDB,
+                    telegram: telegramConfig,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (err) {
+                console.error('Cloud sync write error:', err);
+            }
+        }
+
+        function applyRemoteStateSnapshot(data) {
+            if (!data || typeof data !== 'object') return;
+            applyingRemoteSnapshot = true;
+
+            try {
+                if (Array.isArray(data.users) && data.users.length > 0) usersDB = data.users;
+                if (data.govRoutes && typeof data.govRoutes === 'object' && Object.keys(data.govRoutes).length > 0) {
+                    governorateRoutesDB = data.govRoutes;
+                }
+                if (Array.isArray(data.customers)) customersDB = data.customers;
+                if (Array.isArray(data.pendingCustomers)) pendingCustomersDB = data.pendingCustomers;
+                if (Array.isArray(data.reports)) reportsDB = data.reports;
+                if (Array.isArray(data.periodicReports)) {
+                    periodicReportsDB = data.periodicReports;
+                    if (periodicReportsDB.length > 0) {
+                        activePeriodicReport = periodicReportsDB[0];
+                        renderPeriodicReportCard(activePeriodicReport);
+                    }
+                }
+                if (data.telegram && typeof data.telegram === 'object') {
+                    telegramConfig = {
+                        enabled: !!data.telegram.enabled,
+                        botToken: data.telegram.botToken || '',
+                        chatId: data.telegram.chatId || ''
+                    };
+                }
+
+                saveLocalCacheOnly();
+                populateGovManagementSelects();
+
+                if (currentUser) {
+                    const refreshedMe = usersDB.find(u => u.id === currentUser.id);
+                    if (refreshedMe) {
+                        currentUser = { ...refreshedMe };
+                        populateGovernorateDropdownsForUser(currentUser);
+                    }
+                    refreshDashboard();
+                    if (currentUser.role === 'admin') {
+                        populateRepFilterDropdown();
+                        refreshAdminPanelViews();
+                    } else {
+                        refreshCustomerDropdown();
+                    }
+                }
+            } finally {
+                applyingRemoteSnapshot = false;
+            }
+        }
+
+        function updateCloudIndicatorUI(isConnected) {
+            const ind = document.getElementById('cloudSyncIndicator');
+            if (!ind) return;
+            if (isConnected) {
+                ind.className = 'text-[10px] bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
+                ind.innerHTML = '<i class="fa-solid fa-cloud-check"></i><span>سحابة متصلة</span>';
+            } else {
+                ind.className = 'text-[10px] bg-amber-500/25 text-amber-200 border border-amber-400/40 px-2 py-0.5 rounded-full font-bold flex items-center gap-1';
+                ind.innerHTML = '<i class="fa-solid fa-cloud"></i><span>محلي / جاري الاتصال</span>';
+            }
+        }
+
+        async function initSharedCloudDatabase() {
+            try {
+                let firebaseConfig = null;
+                let appId = MANUAL_SHARED_ROOM_ID;
+
+                if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
+                    firebaseConfig = MANUAL_FIREBASE_CONFIG;
+                } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                    if (typeof __app_id !== 'undefined' && __app_id) appId = __app_id;
+                }
+
+                if (!firebaseConfig) {
+                    updateCloudIndicatorUI(false);
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                cloudDb = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                cloudUser = auth.currentUser;
+                if (!cloudUser) return;
+
+                cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'alpha_vet_shared_state');
+                cloudReady = true;
+                updateCloudIndicatorUI(true);
+
+                await setDoc(cloudDocRef, {
+                    users: usersDB,
+                    govRoutes: governorateRoutesDB,
+                    customers: customersDB,
+                    pendingCustomers: pendingCustomersDB,
+                    reports: reportsDB,
+                    periodicReports: periodicReportsDB,
+                    telegram: telegramConfig,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                onSnapshot(
+                    cloudDocRef,
+                    (snap) => {
+                        if (snap.exists()) {
+                            applyRemoteStateSnapshot(snap.data());
+                        }
+                    },
+                    (err) => {
+                        console.error('Cloud listener error:', err);
+                        updateCloudIndicatorUI(false);
+                    }
+                );
+            } catch (err) {
+                console.error('Cloud initialization error:', err);
+                updateCloudIndicatorUI(false);
+            }
+        }
+
+        function persistGovRoutes() { syncAllStateToCloud(); }
+        function persistUsers() { syncAllStateToCloud(); }
+        function persistCustomers() { syncAllStateToCloud(); }
+        function persistPendingCustomers() { syncAllStateToCloud(); }
+        function persistReports() { syncAllStateToCloud(); }
+        function persistPeriodicReports() { syncAllStateToCloud(); }
+        function persistTelegram() { syncAllStateToCloud(); }
+
         function showToast(message, type = 'success') {
             const box = document.getElementById('toastBox');
             const text = document.getElementById('toastText');
@@ -1265,6 +1425,65 @@
             const now = new Date();
             now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
             document.getElementById('visitDateTime').value = now.toISOString().slice(0, 16);
+        }
+
+        function getUserAllowedGovernorates(user) {
+            const allGovs = Object.keys(governorateRoutesDB);
+            if (!user) return [];
+            if (user.role === 'admin') return allGovs;
+            if (Array.isArray(user.assignedGovernorates) && user.assignedGovernorates.length > 0) {
+                return user.assignedGovernorates.filter(g => allGovs.includes(g));
+            }
+            return allGovs;
+        }
+
+        function populateGovernorateDropdownsForUser(user) {
+            const allowedGovs = getUserAllowedGovernorates(user);
+            const repGovSel = document.getElementById('governorateSelect');
+            const hintEl = document.getElementById('assignedGovsHint');
+            const prevRepGov = repGovSel.value;
+
+            repGovSel.innerHTML = '<option value="">-- اختر المحافظة --</option>';
+            allowedGovs.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g;
+                opt.textContent = g;
+                repGovSel.appendChild(opt);
+            });
+            const otherOpt = document.createElement('option');
+            otherOpt.value = 'أخرى';
+            otherOpt.textContent = 'أخرى (إدخال يدوي)';
+            repGovSel.appendChild(otherOpt);
+
+            if (prevRepGov && (allowedGovs.includes(prevRepGov) || prevRepGov === 'أخرى')) {
+                repGovSel.value = prevRepGov;
+            } else if (allowedGovs.length === 1) {
+                repGovSel.value = allowedGovs[0];
+            }
+            onGovernorateChange();
+
+            if (user.role === 'admin') {
+                hintEl.textContent = 'صلاحية الإدارة: جميع المحافظات متاحة';
+            } else {
+                hintEl.textContent = allowedGovs.length
+                    ? `المحافظات المخصصة لك: ${allowedGovs.join(' • ')}`
+                    : 'لم يتم تخصيص محافظات بعد — تواصل مع الإدارة';
+            }
+
+            const filterGovSel = document.getElementById('filterGovSelect');
+            const prevFilterGov = filterGovSel.value;
+            filterGovSel.innerHTML = '<option value="ALL">كل المحافظات</option>';
+            Object.keys(governorateRoutesDB).forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g;
+                opt.textContent = g;
+                filterGovSel.appendChild(opt);
+            });
+            const filterOther = document.createElement('option');
+            filterOther.value = 'أخرى';
+            filterOther.textContent = 'أخرى';
+            filterGovSel.appendChild(filterOther);
+            if (prevFilterGov) filterGovSel.value = prevFilterGov;
         }
 
         // ---------------------------------------------------------------------
@@ -1308,33 +1527,34 @@
             }
 
             errBox.classList.add('hidden');
-            currentUser = matchedUser;
-            enterWorkspace(matchedUser);
+            currentUser = { ...matchedUser };
+            enterWorkspace(currentUser);
         });
+
+        function refreshAdminPanelViews() {
+            renderPendingCustomersTable();
+            renderRepsTable();
+            renderGovRoutesOverview();
+            renderCustomersAdminTable();
+            populateTelegramInputs();
+            if (activePeriodicReport) {
+                renderPeriodicReportCard(activePeriodicReport);
+            }
+        }
 
         function enterWorkspace(user) {
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('mainAppContainer').classList.remove('hidden');
 
-            document.getElementById('loggedUserNameDisplay').textContent = user.fullName;
-            const regEl = document.getElementById('loggedUserRegionDisplay');
-            if (user.regionTitle) {
-                regEl.textContent = user.regionTitle;
-                regEl.classList.remove('hidden');
-            } else {
-                regEl.classList.add('hidden');
-            }
-
-            document.getElementById('repNameDisplay').value = user.regionTitle
-                ? `${user.fullName} (${user.regionTitle})`
-                : user.fullName;
+            const titleSuffix = user.regionTitle ? ` (${user.regionTitle})` : '';
+            document.getElementById('loggedUserNameDisplay').textContent = `${user.fullName}${titleSuffix}`;
+            document.getElementById('repNameDisplay').value = user.fullName;
 
             const badge = document.getElementById('loggedUserBadge');
             const navGrid = document.getElementById('navTabsGrid');
             const tabAdmin = document.getElementById('tabBtnAdmin');
 
             populateGovernorateDropdownsForUser(user);
-            runAutomaticPeriodicReportsCheck();
 
             if (user.role === 'admin') {
                 badge.textContent = 'إدارة';
@@ -1369,6 +1589,7 @@
             setNowDateTime();
             captureLiveGPS();
             refreshDashboard();
+            updatePendingNavBadge();
             showToast(`تم تسجيل الدخول بنجاح: ${user.fullName}`);
         }
 
@@ -1417,63 +1638,8 @@
         }
 
         // ---------------------------------------------------------------------
-        // DEPENDENT GOVERNORATE & ROUTE SELECTOR (SCOPED BY ASSIGNED GOVS)
+        // DEPENDENT GOVERNORATE & ROUTE SELECTOR
         // ---------------------------------------------------------------------
-        function getAllGovernorateNames() {
-            return Object.keys(governorateRoutesDB);
-        }
-
-        function getAllowedGovernoratesForUser(user) {
-            const allGovs = getAllGovernorateNames();
-            if (!user || user.role === 'admin') return allGovs;
-            const assigned = Array.isArray(user.assignedGovernorates) ? user.assignedGovernorates : [];
-            return assigned.filter(g => allGovs.includes(g));
-        }
-
-        function populateGovernorateDropdownsForUser(user) {
-            const govSel = document.getElementById('governorateSelect');
-            const filterGovSel = document.getElementById('filterGovSelect');
-            const hintEl = document.getElementById('repAllowedGovsHint');
-
-            const allowedGovs = getAllowedGovernoratesForUser(user);
-
-            govSel.innerHTML = '<option value="">-- اختر المحافظة --</option>';
-            allowedGovs.forEach(g => {
-                const opt = document.createElement('option');
-                opt.value = g;
-                opt.textContent = g;
-                govSel.appendChild(opt);
-            });
-
-            const otherOpt = document.createElement('option');
-            otherOpt.value = 'أخرى';
-            otherOpt.textContent = 'أخرى (إدخال يدوي)';
-            govSel.appendChild(otherOpt);
-
-            if (allowedGovs.length === 1) {
-                govSel.value = allowedGovs[0];
-            }
-
-            if (hintEl) {
-                if (user.role === 'admin') {
-                    hintEl.textContent = `متاح للإدارة: جميع المحافظات (${allowedGovs.length})`;
-                } else if (allowedGovs.length > 0) {
-                    hintEl.textContent = `المحافظات المخصصة لك: ${allowedGovs.join('، ')}`;
-                } else {
-                    hintEl.textContent = 'لم يتم تخصيص محافظات بعد — يمكنك اختيار (أخرى)';
-                }
-            }
-
-            if (filterGovSel) {
-                const filterList = user.role === 'admin' ? getAllGovernorateNames() : allowedGovs;
-                filterGovSel.innerHTML = '<option value="ALL">كل المحافظات</option>' +
-                    filterList.map(g => `<option value="${g}">${g}</option>`).join('') +
-                    '<option value="أخرى">أخرى</option>';
-            }
-
-            onGovernorateChange();
-        }
-
         function onGovernorateChange() {
             const gov = document.getElementById('governorateSelect').value;
             const routeSel = document.getElementById('routeSelect');
@@ -1492,19 +1658,12 @@
                 customGovWrap.classList.add('hidden');
                 document.getElementById('customGovernorate').value = '';
                 if (gov && governorateRoutesDB[gov]) {
-                    const routes = governorateRoutesDB[gov];
-                    routes.forEach(r => {
+                    governorateRoutesDB[gov].forEach(r => {
                         const opt = document.createElement('option');
                         opt.value = r;
                         opt.textContent = r === 'أخرى' ? 'أخرى (إدخال يدوي)' : r;
                         routeSel.appendChild(opt);
                     });
-                    if (!routes.includes('أخرى')) {
-                        const manualOpt = document.createElement('option');
-                        manualOpt.value = 'أخرى';
-                        manualOpt.textContent = 'أخرى (إدخال يدوي)';
-                        routeSel.appendChild(manualOpt);
-                    }
                 }
             }
 
@@ -1550,106 +1709,42 @@
         }
 
         // ---------------------------------------------------------------------
-        // SMART CUSTOMER DATABASE LINKED TO ROUTE (APPROVED CUSTOMERS ONLY)
+        // APPROVED CUSTOMER DATABASE SELECTOR + SEARCH + '+ عميل جديد'
         // ---------------------------------------------------------------------
-        function normalizeArabicSearchText(str) {
-            return String(str || '')
-                .trim()
-                .toLowerCase()
-                .replace(/[أإآا]/g, 'ا')
-                .replace(/ة/g, 'ه')
-                .replace(/ى/g, 'ي')
-                .replace(/[\u064B-\u065F]/g, '');
-        }
-
         function clearCustomerSearch() {
-            const searchInp = document.getElementById('customerSearchInput');
-            if (searchInp) {
-                searchInp.value = '';
-                refreshCustomerDropdown();
-                searchInp.focus();
-            }
+            document.getElementById('customerSearchInput').value = '';
+            refreshCustomerDropdown();
         }
 
         function refreshCustomerDropdown() {
             const gov = getEffectiveGovernorate();
             const route = getEffectiveRoute();
+            const searchTerm = (document.getElementById('customerSearchInput').value || '').trim().toLowerCase();
             const custSel = document.getElementById('customerDropdown');
             const countBadge = document.getElementById('routeCustomersCountBadge');
-            const searchInp = document.getElementById('customerSearchInput');
-            const clearBtn = document.getElementById('clearCustomerSearchBtn');
 
-            const rawQuery = searchInp ? searchInp.value.trim() : '';
-            const normalizedQuery = normalizeArabicSearchText(rawQuery);
+            const matchingCustomers = customersDB.filter(c => {
+                const matchesGov = !gov || c.governorate === gov;
+                const matchesRoute = !route || c.route === route;
+                const matchesSearch = !searchTerm ||
+                    (c.name || '').toLowerCase().includes(searchTerm) ||
+                    (c.phone || '').toLowerCase().includes(searchTerm);
+                return matchesGov && matchesRoute && matchesSearch;
+            });
 
-            if (clearBtn) {
-                if (rawQuery.length > 0) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
-            }
+            countBadge.textContent = `${matchingCustomers.length} عميل معتمد في هذا الخط`;
 
-            const routeCustomers = customersDB.filter(c =>
-                c.approved !== false &&
-                (!gov || c.governorate === gov) &&
-                (!route || c.route === route)
-            );
-
-            const matchingCustomers = normalizedQuery
-                ? routeCustomers.filter(c => {
-                    const nameNorm = normalizeArabicSearchText(c.name);
-                    const typeNorm = normalizeArabicSearchText(c.clientType);
-                    const phoneNorm = String(c.phone || '').toLowerCase();
-                    return nameNorm.includes(normalizedQuery) ||
-                        typeNorm.includes(normalizedQuery) ||
-                        phoneNorm.includes(rawQuery.toLowerCase());
-                })
-                : routeCustomers;
-
-            if (normalizedQuery) {
-                countBadge.textContent = `${matchingCustomers.length} نتيجة من أصل ${routeCustomers.length} عميل معتمد`;
-            } else {
-                countBadge.textContent = `${routeCustomers.length} عميل معتمد في هذا الخط`;
-            }
-
-            const previousVal = custSel.value;
-            custSel.innerHTML = '';
-
-            if (matchingCustomers.length > 0) {
-                const placeholderOpt = document.createElement('option');
-                placeholderOpt.value = '';
-                placeholderOpt.textContent = normalizedQuery
-                    ? `-- اختر من العملاء المطابقين (${matchingCustomers.length}) --`
-                    : '-- اختر العميل --';
-                custSel.appendChild(placeholderOpt);
-
-                matchingCustomers.forEach(c => {
-                    const opt = document.createElement('option');
-                    opt.value = c.id;
-                    opt.textContent = `${c.name} (${c.clientType})`;
-                    custSel.appendChild(opt);
-                });
-
-                // Auto-select the first matching result when typing a search query
-                if (normalizedQuery) {
-                    custSel.value = matchingCustomers[0].id;
-                } else if (previousVal && matchingCustomers.some(c => c.id === previousVal)) {
-                    custSel.value = previousVal;
-                }
-            } else {
-                const emptyOpt = document.createElement('option');
-                emptyOpt.value = '';
-                emptyOpt.textContent = normalizedQuery
-                    ? `لا يوجد عميل مطابق لـ "${rawQuery}" — يمكنك إضافة عميل جديد`
-                    : '-- اختر العميل --';
-                custSel.appendChild(emptyOpt);
-
-                if (previousVal === '__NEW__') {
-                    custSel.value = '__NEW__';
-                }
-            }
+            custSel.innerHTML = '<option value="">-- اختر العميل المعتمد --</option>';
+            matchingCustomers.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.name} (${c.clientType})`;
+                custSel.appendChild(opt);
+            });
 
             const newOpt = document.createElement('option');
             newOpt.value = '__NEW__';
-            newOpt.textContent = '+ عميل جديد (يتطلب موافقة الإدارة)';
+            newOpt.textContent = '+ عميل جديد';
             custSel.appendChild(newOpt);
 
             onCustomerDropdownChange();
@@ -1681,16 +1776,19 @@
             }
         }
 
-        // Smart mutual exclusion for "لا يوجد طلبية" in Veterinary Products
-        function handleProductFocusToggle(checkboxEl) {
-            const noOrderBox = document.getElementById('prodNoOrder');
-            const allProductBoxes = Array.from(document.querySelectorAll('input[name="productFocus"]'));
-            if (checkboxEl.id === 'prodNoOrder' && checkboxEl.checked) {
-                allProductBoxes.forEach(cb => {
-                    if (cb.id !== 'prodNoOrder') cb.checked = false;
-                });
-            } else if (checkboxEl.id !== 'prodNoOrder' && checkboxEl.checked && noOrderBox) {
-                noOrderBox.checked = false;
+        // Product Focus Mutual Exclusion with "لا يوجد طلبية"
+        function handleProductFocusToggle(changedEl) {
+            const noOrderCb = document.getElementById('prodNoOrder');
+            const itemCbs = Array.from(document.querySelectorAll('.product-item-cb'));
+
+            if (changedEl.id === 'prodNoOrder') {
+                if (changedEl.checked) {
+                    itemCbs.forEach(cb => { cb.checked = false; });
+                }
+            } else {
+                if (changedEl.checked && noOrderCb.checked) {
+                    noOrderCb.checked = false;
+                }
             }
         }
 
@@ -1789,16 +1887,13 @@
         }
 
         // ---------------------------------------------------------------------
-        // REPORT SUBMISSION, TELEGRAM BOT & WHATSAPP
+        // REPORT SUBMISSION, PENDING CUSTOMER QUEUE, TELEGRAM & WHATSAPP
         // ---------------------------------------------------------------------
         function resetReportForm(showMsg = false) {
             document.getElementById('visitReportForm').reset();
-            const searchInp = document.getElementById('customerSearchInput');
-            if (searchInp) searchInp.value = '';
+            document.getElementById('customerSearchInput').value = '';
             if (currentUser) {
-                document.getElementById('repNameDisplay').value = currentUser.regionTitle
-                    ? `${currentUser.fullName} (${currentUser.regionTitle})`
-                    : currentUser.fullName;
+                document.getElementById('repNameDisplay').value = currentUser.fullName;
                 populateGovernorateDropdownsForUser(currentUser);
             }
             setNowDateTime();
@@ -1827,8 +1922,8 @@
             const products = (rep.products && rep.products.length) ? rep.products.join('، ') : 'غير محدد';
             const phoneLine = rep.clientPhone ? `\n📞 هاتف العميل: ${rep.clientPhone}` : '';
             const notesLine = rep.notes ? `\n📝 ملاحظات وتوصيات: ${rep.notes}` : '';
-            const pendingLine = rep.isPendingCustomer ? `\n⏳ حالة العميل: بانتظار موافقة الإدارة` : '';
             const simTag = rep.gpsIsSimulated ? ' [إحداثيات معاينة تجريبية]' : '';
+            const pendingTag = rep.isPendingApproval ? ' ⏳ [عميل جديد بانتظار موافقة الإدارة]' : '';
 
             return `🟢 تقرير زيارة ميدانية - شركة ألفا فيت فارما 🟢
 ━━━━━━━━━━━━━━━━━━━━
@@ -1838,7 +1933,7 @@
 🕒 التوقيت: ${formatArabicDateTime(rep.visitDateTime)}
 🗺️ المحافظة: ${rep.governorate}
 🛣️ خط السير: ${rep.route}
-🏥 العميل: ${rep.clientName} (${rep.clientType})${phoneLine}${pendingLine}
+🏥 العميل: ${rep.clientName} (${rep.clientType})${pendingTag}${phoneLine}
 📍 الموقع (GPS)${simTag}: ${rep.gpsMapUrl}
 
 🎯 نتيجة الزيارة: ${outcomes}
@@ -1887,7 +1982,6 @@
             e.preventDefault();
             if (!currentUser) return;
 
-            // 1. Validate Mandatory GPS
             const gpsCoords = document.getElementById('gpsCoords').value.trim();
             const gpsMapUrl = document.getElementById('gpsMapUrl').value.trim();
             const gpsIsSimulated = document.getElementById('gpsIsSimulated').value === 'true';
@@ -1898,7 +1992,6 @@
                 return;
             }
 
-            // 2. Validate Governorate & Route
             const governorate = getEffectiveGovernorate();
             const route = getEffectiveRoute();
             if (!governorate || !route) {
@@ -1906,14 +1999,13 @@
                 return;
             }
 
-            // 3. Validate & Resolve Customer (New customers go to Admin approval queue)
             const custSelection = document.getElementById('customerDropdown').value;
             const clientPhone = document.getElementById('clientPhone').value.trim();
             const clientTypeRadio = document.querySelector('input[name="clientType"]:checked');
             const clientType = clientTypeRadio ? clientTypeRadio.value : 'عيادة بيطرية';
 
             let clientName = '';
-            let isPendingApprovalCustomer = false;
+            let isPendingApproval = false;
 
             if (custSelection === '__NEW__') {
                 clientName = document.getElementById('newCustomerNameInput').value.trim();
@@ -1921,34 +2013,35 @@
                     showToast('يرجى كتابة اسم العميل الجديد', 'error');
                     return;
                 }
+                isPendingApproval = true;
 
                 const alreadyApproved = customersDB.some(c =>
                     c.name.toLowerCase() === clientName.toLowerCase() &&
                     c.governorate === governorate &&
                     c.route === route
                 );
-                const alreadyPending = pendingCustomersDB.some(c =>
-                    c.name.toLowerCase() === clientName.toLowerCase() &&
-                    c.governorate === governorate &&
-                    c.route === route
+                const alreadyPending = pendingCustomersDB.some(p =>
+                    p.name.toLowerCase() === clientName.toLowerCase() &&
+                    p.governorate === governorate &&
+                    p.route === route
                 );
 
-                if (!alreadyApproved) {
-                    isPendingApprovalCustomer = true;
-                    if (!alreadyPending) {
-                        pendingCustomersDB.unshift({
-                            id: 'pc_' + Date.now(),
-                            governorate,
-                            route,
-                            name: clientName,
-                            clientType,
-                            phone: clientPhone,
-                            requestedByUsername: currentUser.username,
-                            requestedByName: currentUser.fullName,
-                            requestedAt: new Date().toISOString()
-                        });
-                        persistPendingCustomers();
-                        updatePendingCustomersBadges();
+                if (!alreadyApproved && !alreadyPending) {
+                    pendingCustomersDB.unshift({
+                        id: 'pc_' + Date.now(),
+                        governorate,
+                        route,
+                        name: clientName,
+                        clientType,
+                        phone: clientPhone,
+                        addedByUsername: currentUser.username,
+                        addedByName: currentUser.fullName,
+                        createdAt: new Date().toISOString()
+                    });
+                    persistPendingCustomers();
+                    updatePendingNavBadge();
+                    if (currentUser.role === 'admin') {
+                        renderPendingCustomersTable();
                     }
                 }
             } else if (custSelection) {
@@ -1957,11 +2050,10 @@
             }
 
             if (!clientName) {
-                showToast('يرجى اختيار عميل أو إضافة عميل جديد', 'error');
+                showToast('يرجى اختيار عميل معتمد أو إضافة عميل جديد', 'error');
                 return;
             }
 
-            // 4. Validate Visit Outcomes
             const outcomes = Array.from(document.querySelectorAll('input[name="visitOutcome"]:checked')).map(i => i.value);
             if (outcomes.length === 0) {
                 showToast('يرجى اختيار نتيجة واحدة على الأقل للزيارة', 'error');
@@ -1980,7 +2072,7 @@
                 clientName,
                 clientPhone,
                 clientType,
-                isPendingCustomer: isPendingApprovalCustomer,
+                isPendingApproval,
                 outcomes,
                 products,
                 orderAmount: parseFloat(document.getElementById('orderAmount').value) || 0,
@@ -2008,10 +2100,12 @@
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xl"></i><span>حفظ وإرسال التقرير للإدارة فوراً</span>';
 
-            document.getElementById('telegramDeliveryStatus').textContent = isPendingApprovalCustomer
-                ? 'تم حفظ التقرير وإرسال العميل الجديد للإدارة للموافقة عليه'
-                : (tgOk
-                    ? 'تم الحفظ وتم إرسال الإشعار الفوري على تيليجرام بنجاح'
+            document.getElementById('telegramDeliveryStatus').textContent = tgOk
+                ? (isPendingApproval
+                    ? 'تم حفظ التقرير وإرسال إشعار تيليجرام + طلب اعتماد العميل الجديد للإدارة'
+                    : 'تم الحفظ وتم إرسال الإشعار الفوري على تيليجرام بنجاح')
+                : (isPendingApproval
+                    ? 'تم حفظ التقرير وإرسال طلب العميل الجديد لاعتماد الإدارة'
                     : 'تم حفظ التقرير في السجل ويمكنك مشاركته عبر واتساب أو نسخه');
 
             document.getElementById('formattedReportPreview').textContent = formattedMsg;
@@ -2024,6 +2118,304 @@
             refreshDashboard();
             resetReportForm(false);
         });
+
+        // ---------------------------------------------------------------------
+        // PENDING NEW CUSTOMERS APPROVAL WORKFLOW (ADMIN)
+        // ---------------------------------------------------------------------
+        function updatePendingNavBadge() {
+            const navBadge = document.getElementById('pendingCustomersNavBadge');
+            const pill = document.getElementById('pendingCustomersCountPill');
+            const count = pendingCustomersDB.length;
+
+            if (pill) pill.textContent = count;
+            if (navBadge) {
+                if (count > 0) {
+                    navBadge.textContent = count;
+                    navBadge.classList.remove('hidden');
+                } else {
+                    navBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderPendingCustomersTable() {
+            updatePendingNavBadge();
+            const tbody = document.getElementById('pendingCustomersTableBody');
+            if (!tbody) return;
+
+            if (!pendingCustomersDB.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-6 px-4 text-center text-slate-400 font-bold">
+                            لا توجد طلبات عملاء جدد بانتظار الموافقة حالياً
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = pendingCustomersDB.map(p => `
+                <tr class="hover:bg-amber-50/40 transition">
+                    <td class="py-3 px-4 font-extrabold text-slate-900">${p.name}</td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-800">${p.governorate}</div>
+                        <div class="text-xs font-semibold text-brand-700">${p.route}</div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="inline-block text-[11px] font-bold bg-medical-50 text-medical-800 border border-medical-200 px-2 py-0.5 rounded-md">${p.clientType}</span>
+                        ${p.phone ? `<div class="text-xs font-mono text-slate-600 mt-0.5">${p.phone}</div>` : ''}
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-800">${p.addedByName || p.addedByUsername}</div>
+                        <div class="text-[11px] text-slate-400">${formatArabicDateTime(p.createdAt)}</div>
+                    </td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="approvePendingCustomer('${p.id}')" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                                <i class="fa-solid fa-check ml-1"></i> موافقة واعتماد
+                            </button>
+                            <button type="button" onclick="rejectPendingCustomer('${p.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-2.5 py-1.5 rounded-xl text-xs font-bold transition">
+                                رفض
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approvePendingCustomer(pendingId) {
+            const idx = pendingCustomersDB.findIndex(p => p.id === pendingId);
+            if (idx === -1) return;
+            const item = pendingCustomersDB[idx];
+
+            if (!governorateRoutesDB[item.governorate]) {
+                governorateRoutesDB[item.governorate] = ['أخرى'];
+                persistGovRoutes();
+            } else if (!governorateRoutesDB[item.governorate].includes(item.route)) {
+                const otherIdx = governorateRoutesDB[item.governorate].indexOf('أخرى');
+                if (otherIdx >= 0) {
+                    governorateRoutesDB[item.governorate].splice(otherIdx, 0, item.route);
+                } else {
+                    governorateRoutesDB[item.governorate].push(item.route);
+                }
+                persistGovRoutes();
+            }
+
+            const alreadyExists = customersDB.some(c =>
+                c.name.toLowerCase() === item.name.toLowerCase() &&
+                c.governorate === item.governorate &&
+                c.route === item.route
+            );
+
+            if (!alreadyExists) {
+                customersDB.push({
+                    id: 'c_' + Date.now(),
+                    governorate: item.governorate,
+                    route: item.route,
+                    name: item.name,
+                    clientType: item.clientType,
+                    phone: item.phone || ''
+                });
+                persistCustomers();
+            }
+
+            reportsDB = reportsDB.map(r => {
+                if (
+                    r.isPendingApproval &&
+                    (r.clientName || '').toLowerCase() === item.name.toLowerCase() &&
+                    r.governorate === item.governorate &&
+                    r.route === item.route
+                ) {
+                    return { ...r, isPendingApproval: false };
+                }
+                return r;
+            });
+            persistReports();
+
+            pendingCustomersDB.splice(idx, 1);
+            persistPendingCustomers();
+
+            renderPendingCustomersTable();
+            renderCustomersAdminTable();
+            renderGovRoutesOverview();
+            refreshCustomerDropdown();
+            refreshDashboard();
+            showToast(`تم اعتماد العميل (${item.name}) وإضافته لقائمة خط السير`);
+        }
+
+        function rejectPendingCustomer(pendingId) {
+            pendingCustomersDB = pendingCustomersDB.filter(p => p.id !== pendingId);
+            persistPendingCustomers();
+            renderPendingCustomersTable();
+            showToast('تم رفض طلب العميل الجديد', 'info');
+        }
+
+        // ---------------------------------------------------------------------
+        // PERIODIC REPORTS (DAILY / WEEKLY / MONTHLY)
+        // ---------------------------------------------------------------------
+        function getPeriodRange(periodKey) {
+            const now = new Date();
+            const start = new Date(now);
+            let label = 'تقرير يومي';
+
+            if (periodKey === 'weekly') {
+                start.setDate(now.getDate() - 7);
+                label = 'تقرير أسبوعي (آخر 7 أيام)';
+            } else if (periodKey === 'monthly') {
+                start.setDate(1);
+                start.setHours(0, 0, 0, 0);
+                label = 'تقرير شهري (الشهر الحالي)';
+            } else {
+                start.setHours(0, 0, 0, 0);
+                label = 'تقرير يومي (اليوم)';
+            }
+
+            return { periodKey, label, start, end: now };
+        }
+
+        function buildPeriodicReportObject(periodKey) {
+            const range = getPeriodRange(periodKey);
+            const filtered = reportsDB.filter(r => {
+                const rawDate = r.visitDateTime || r.createdAt;
+                if (!rawDate) return false;
+                const dt = new Date(rawDate);
+                return dt >= range.start && dt <= range.end;
+            });
+
+            const totalVisits = filtered.length;
+            const totalOrders = filtered.reduce((s, r) => s + (Number(r.orderAmount) || 0), 0);
+            const totalCollections = filtered.reduce((s, r) => s + (Number(r.collectionAmount) || 0), 0);
+            const uniqueClients = new Set(filtered.map(r => (r.clientName || '').trim().toLowerCase())).size;
+
+            const repMap = {};
+            filtered.forEach(r => {
+                const key = r.repName || r.repUsername || 'مندوب';
+                if (!repMap[key]) {
+                    repMap[key] = { name: key, visits: 0, orders: 0, collections: 0 };
+                }
+                repMap[key].visits += 1;
+                repMap[key].orders += Number(r.orderAmount) || 0;
+                repMap[key].collections += Number(r.collectionAmount) || 0;
+            });
+
+            const repBreakdown = Object.values(repMap);
+            const repLines = repBreakdown.length
+                ? repBreakdown.map(b => `• ${b.name}: ${b.visits} زيارة | طلبيات ${b.orders.toLocaleString('ar-EG')} ج.م | تحصيل ${b.collections.toLocaleString('ar-EG')} ج.م`).join('\n')
+                : '• لا توجد زيارات مسجلة في هذه الفترة';
+
+            const summaryText = `📊 ${range.label} - شركة ألفا فيت فارما 📊
+━━━━━━━━━━━━━━━━━━━━
+📅 الفترة: من ${formatArabicDateTime(range.start.toISOString())} إلى ${formatArabicDateTime(range.end.toISOString())}
+━━━━━━━━━━━━━━━━━━━━
+📌 إجمالي الزيارات: ${totalVisits}
+🏥 العملاء المزارون: ${uniqueClients}
+💰 إجمالي الطلبيات: ${totalOrders.toLocaleString('ar-EG')} ج.م
+💵 إجمالي التحصيلات: ${totalCollections.toLocaleString('ar-EG')} ج.م
+
+👥 أداء المناديب خلال الفترة:
+${repLines}
+━━━━━━━━━━━━━━━━━━━━`;
+
+            return {
+                id: 'per_' + Date.now(),
+                periodKey,
+                label: range.label,
+                generatedAt: new Date().toISOString(),
+                totalVisits,
+                uniqueClients,
+                totalOrders,
+                totalCollections,
+                repBreakdown,
+                filteredReports: filtered,
+                summaryText
+            };
+        }
+
+        function renderPeriodicReportCard(rep) {
+            if (!rep) return;
+            document.getElementById('periodicBadge').textContent = rep.label;
+            document.getElementById('periodicTitle').textContent = `${rep.label} — ${rep.totalVisits} زيارة`;
+            document.getElementById('periodicMeta').textContent = `تم التوليد في: ${formatArabicDateTime(rep.generatedAt)}`;
+            document.getElementById('periodicSummaryText').textContent = rep.summaryText;
+
+            document.getElementById('btnSendPeriodicTg').classList.remove('hidden');
+            document.getElementById('btnSharePeriodicWa').classList.remove('hidden');
+            document.getElementById('btnExportPeriodicCsv').classList.remove('hidden');
+        }
+
+        function generateManualPeriodicReport() {
+            const periodKey = document.getElementById('periodicPeriodSelect').value;
+            const built = buildPeriodicReportObject(periodKey);
+            activePeriodicReport = built;
+            periodicReportsDB.unshift({
+                id: built.id,
+                periodKey: built.periodKey,
+                label: built.label,
+                generatedAt: built.generatedAt,
+                totalVisits: built.totalVisits,
+                uniqueClients: built.uniqueClients,
+                totalOrders: built.totalOrders,
+                totalCollections: built.totalCollections,
+                summaryText: built.summaryText
+            });
+            if (periodicReportsDB.length > 25) periodicReportsDB = periodicReportsDB.slice(0, 25);
+            persistPeriodicReports();
+            renderPeriodicReportCard(built);
+            showToast(`تم توليد ${built.label}`);
+        }
+
+        async function sendPeriodicToTelegram() {
+            if (!activePeriodicReport) return;
+            if (!telegramConfig.botToken || !telegramConfig.chatId) {
+                showToast('اضبط Bot Token و Chat ID أولاً في إعدادات تيليجرام', 'error');
+                return;
+            }
+            const ok = await sendTelegramNotification(telegramConfig.botToken, telegramConfig.chatId, activePeriodicReport.summaryText);
+            if (ok) {
+                showToast('تم إرسال التقرير الدوري على تيليجرام بنجاح');
+            } else {
+                showToast('تعذر إرسال التقرير الدوري لتيليجرام', 'error');
+            }
+        }
+
+        function sharePeriodicToWhatsApp() {
+            if (!activePeriodicReport) return;
+            window.open(`https://wa.me/?text=${encodeURIComponent(activePeriodicReport.summaryText)}`, '_blank');
+        }
+
+        function exportPeriodicCSV() {
+            if (!activePeriodicReport) return;
+            const rowsData = activePeriodicReport.filteredReports || getScopedReports();
+            const headers = ['التقرير الدوري', 'المندوب', 'التوقيت', 'المحافظة', 'خط السير', 'العميل', 'التصنيف', 'النتيجة', 'الطلبية (ج.م)', 'التحصيل (ج.م)'];
+            const rows = rowsData.map(r => [
+                activePeriodicReport.label,
+                r.repName || '',
+                formatArabicDateTime(r.visitDateTime),
+                r.governorate || '',
+                r.route || '',
+                r.clientName || '',
+                r.clientType || '',
+                (r.outcomes || []).join(' - '),
+                r.orderAmount || 0,
+                r.collectionAmount || 0
+            ]);
+
+            const csvContent = '\uFEFF' + [
+                headers.join(','),
+                ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `تقرير_دوري_${activePeriodicReport.periodKey}_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير التقرير الدوري إلى Excel (CSV)');
+        }
 
         // ---------------------------------------------------------------------
         // VISIT LOG TABLE, KPIs & CSV/EXCEL EXPORT
@@ -2085,6 +2477,9 @@
 
             tbody.innerHTML = list.map(r => {
                 const waUrl = `https://wa.me/?text=${encodeURIComponent(buildFormattedReportMessage(r))}`;
+                const pendingBadge = r.isPendingApproval
+                    ? `<span class="inline-block mt-1 mr-1 text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-md">عميل جديد (بانتظار الاعتماد)</span>`
+                    : '';
                 return `
                     <tr class="hover:bg-slate-50/80 transition align-top">
                         <td class="py-3.5 px-3.5 whitespace-nowrap text-xs font-semibold text-slate-600">
@@ -2100,6 +2495,7 @@
                         <td class="py-3.5 px-3.5">
                             <div class="font-extrabold text-slate-900">${r.clientName}</div>
                             <span class="inline-block mt-0.5 text-[11px] font-bold bg-medical-50 text-medical-800 border border-medical-200 px-2 py-0.5 rounded-md">${r.clientType}</span>
+                            ${pendingBadge}
                             ${r.clientPhone ? `<div class="text-[11px] text-slate-500 mt-0.5">${r.clientPhone}</div>` : ''}
                         </td>
                         <td class="py-3.5 px-3.5 max-w-xs">
@@ -2188,361 +2584,8 @@
         }
 
         // ---------------------------------------------------------------------
-        // ADMIN PANEL: PENDING CUSTOMERS, PERIODIC REPORTS, TELEGRAM, REPS & GOVS
+        // ADMIN PANEL: TELEGRAM, REPS, GOVERNORATES, ROUTES & CUSTOMERS
         // ---------------------------------------------------------------------
-        function refreshAdminPanelViews() {
-            updatePendingCustomersBadges();
-            renderPendingCustomersTable();
-            renderPeriodicReportsTable();
-            populateTelegramInputs();
-            renderNewRepGovCheckboxes();
-            renderRepsTable();
-            populateGovManagementSelects();
-            renderGovRoutesOverview();
-            onAdminCustGovChange();
-            renderCustomersAdminTable();
-        }
-
-        // --- A. Pending Customers Approval Queue ---
-        function updatePendingCustomersBadges() {
-            const count = pendingCustomersDB.length;
-            const navBadge = document.getElementById('pendingCustomersNavBadge');
-            const pillBadge = document.getElementById('pendingCustomersCountPill');
-            if (pillBadge) pillBadge.textContent = count;
-            if (navBadge) {
-                navBadge.textContent = count;
-                if (count > 0) navBadge.classList.remove('hidden');
-                else navBadge.classList.add('hidden');
-            }
-        }
-
-        function renderPendingCustomersTable() {
-            const tbody = document.getElementById('pendingCustomersTableBody');
-            if (!tbody) return;
-            updatePendingCustomersBadges();
-
-            if (!pendingCustomersDB.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-slate-400 font-bold">لا توجد طلبات عملاء جدد بانتظار الموافقة حالياً</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = pendingCustomersDB.map(pc => `
-                <tr class="hover:bg-amber-50/40">
-                    <td class="py-3 px-4 font-extrabold text-slate-900">${pc.name}</td>
-                    <td class="py-3 px-4">
-                        <div class="text-xs font-bold text-slate-700">${pc.governorate}</div>
-                        <div class="text-xs font-bold text-brand-700">${pc.route}</div>
-                    </td>
-                    <td class="py-3 px-4">
-                        <span class="inline-block text-[11px] font-bold bg-medical-50 text-medical-800 px-2 py-0.5 rounded-md">${pc.clientType}</span>
-                        <div class="text-xs font-mono text-slate-600 mt-0.5">${pc.phone || '-'}</div>
-                    </td>
-                    <td class="py-3 px-4 text-xs font-bold text-slate-700">
-                        <div>${pc.requestedByName}</div>
-                        <div class="text-[11px] text-slate-400">${formatArabicDateTime(pc.requestedAt)}</div>
-                    </td>
-                    <td class="py-3 px-4 text-center whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1.5">
-                            <button type="button" onclick="approvePendingCustomer('${pc.id}')" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
-                                <i class="fa-solid fa-check"></i> موافقة
-                            </button>
-                            <button type="button" onclick="rejectPendingCustomer('${pc.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
-                                <i class="fa-solid fa-xmark"></i> رفض
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function approvePendingCustomer(pendingId) {
-            const item = pendingCustomersDB.find(p => p.id === pendingId);
-            if (!item) return;
-
-            const exists = customersDB.some(c =>
-                c.name.toLowerCase() === item.name.toLowerCase() &&
-                c.governorate === item.governorate &&
-                c.route === item.route
-            );
-
-            if (!exists) {
-                customersDB.unshift({
-                    id: 'c_' + Date.now(),
-                    governorate: item.governorate,
-                    route: item.route,
-                    name: item.name,
-                    clientType: item.clientType,
-                    phone: item.phone,
-                    approved: true
-                });
-                persistCustomers();
-            }
-
-            pendingCustomersDB = pendingCustomersDB.filter(p => p.id !== pendingId);
-            persistPendingCustomers();
-            renderPendingCustomersTable();
-            renderCustomersAdminTable();
-            refreshCustomerDropdown();
-            showToast(`تمت الموافقة على العميل (${item.name}) واعتماده في القائمة`);
-        }
-
-        function rejectPendingCustomer(pendingId) {
-            pendingCustomersDB = pendingCustomersDB.filter(p => p.id !== pendingId);
-            persistPendingCustomers();
-            renderPendingCustomersTable();
-            showToast('تم رفض طلب إضافة العميل', 'info');
-        }
-
-        // --- B. Automated Periodic Reports (Daily / Weekly / Monthly) ---
-        function getDateKeyYMD(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function getWeekStartDate(dateObj) {
-            const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-            const day = d.getDay();
-            const diffToSat = (day + 1) % 7;
-            d.setDate(d.getDate() - diffToSat);
-            return d;
-        }
-
-        function buildPeriodicSummaryRecord(type, periodKey, periodLabel, startIso, endIso, isAuto) {
-            const matched = reportsDB.filter(r => {
-                const dt = r.visitDateTime ? r.visitDateTime.slice(0, 10) : '';
-                return dt >= startIso && dt <= endIso;
-            });
-
-            const totalVisits = matched.length;
-            const totalOrders = matched.reduce((acc, r) => acc + (Number(r.orderAmount) || 0), 0);
-            const totalCollections = matched.reduce((acc, r) => acc + (Number(r.collectionAmount) || 0), 0);
-
-            const byRep = {};
-            matched.forEach(r => {
-                if (!byRep[r.repName]) {
-                    byRep[r.repName] = { visits: 0, orders: 0, collections: 0 };
-                }
-                byRep[r.repName].visits += 1;
-                byRep[r.repName].orders += Number(r.orderAmount) || 0;
-                byRep[r.repName].collections += Number(r.collectionAmount) || 0;
-            });
-
-            return {
-                id: `per_${type}_${periodKey}_${Date.now()}`,
-                periodKey,
-                type,
-                periodLabel,
-                startIso,
-                endIso,
-                totalVisits,
-                totalOrders,
-                totalCollections,
-                byRep,
-                isAuto,
-                generatedAt: new Date().toISOString()
-            };
-        }
-
-        function formatPeriodicReportText(rec) {
-            const typeTitle = rec.type === 'daily'
-                ? 'التقرير اليومي المجمع'
-                : (rec.type === 'weekly' ? 'التقرير الأسبوعي المجمع' : 'التقرير الشهري المجمع');
-
-            const repLines = Object.keys(rec.byRep || {}).length
-                ? Object.entries(rec.byRep).map(([name, st]) =>
-                    `• ${name}: ${st.visits} زيارة | طلبيات ${st.orders.toLocaleString('ar-EG')} ج.م | تحصيل ${st.collections.toLocaleString('ar-EG')} ج.م`
-                  ).join('\n')
-                : '• لا توجد زيارات مسجلة خلال هذه الفترة';
-
-            return `📊 ${typeTitle} - شركة ألفا فيت فارما 📊
-━━━━━━━━━━━━━━━━━━━━
-📅 الفترة: ${rec.periodLabel} (${rec.startIso} إلى ${rec.endIso})
-👔 الإدارة: د. محمد إبراهيم | أ. محمد فؤاد | أ. عبدالرحمن مهدي
-━━━━━━━━━━━━━━━━━━━━
-🔢 إجمالي الزيارات: ${rec.totalVisits} زيارة
-💰 إجمالي الطلبيات: ${Number(rec.totalOrders || 0).toLocaleString('ar-EG')} ج.م
-💵 إجمالي التحصيلات: ${Number(rec.totalCollections || 0).toLocaleString('ar-EG')} ج.م
-
-👥 ملخص أداء المناديب:
-${repLines}
-━━━━━━━━━━━━━━━━━━━━`;
-        }
-
-        function runAutomaticPeriodicReportsCheck() {
-            const now = new Date();
-            let createdAny = false;
-
-            // 1. Ended Yesterday (Daily)
-            const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-            const yKey = getDateKeyYMD(yesterday);
-            if (!periodicReportsDB.some(p => p.type === 'daily' && p.periodKey === yKey)) {
-                periodicReportsDB.unshift(buildPeriodicSummaryRecord('daily', yKey, `يوم ${yKey}`, yKey, yKey, true));
-                createdAny = true;
-            }
-
-            // 2. Ended Previous Week (Weekly)
-            const currentWeekStart = getWeekStartDate(now);
-            const prevWeekStart = new Date(currentWeekStart);
-            prevWeekStart.setDate(prevWeekStart.getDate() - 7);
-            const prevWeekEnd = new Date(currentWeekStart);
-            prevWeekEnd.setDate(prevWeekEnd.getDate() - 1);
-            const wStartKey = getDateKeyYMD(prevWeekStart);
-            const wEndKey = getDateKeyYMD(prevWeekEnd);
-            if (!periodicReportsDB.some(p => p.type === 'weekly' && p.periodKey === wStartKey)) {
-                periodicReportsDB.unshift(buildPeriodicSummaryRecord('weekly', wStartKey, `أسبوع (${wStartKey} - ${wEndKey})`, wStartKey, wEndKey, true));
-                createdAny = true;
-            }
-
-            // 3. Ended Previous Month (Monthly)
-            const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-            const prevMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0);
-            const mKey = `${prevMonthStart.getFullYear()}-${String(prevMonthStart.getMonth() + 1).padStart(2, '0')}`;
-            const mStartKey = getDateKeyYMD(prevMonthStart);
-            const mEndKey = getDateKeyYMD(prevMonthEnd);
-            if (!periodicReportsDB.some(p => p.type === 'monthly' && p.periodKey === mKey)) {
-                periodicReportsDB.unshift(buildPeriodicSummaryRecord('monthly', mKey, `شهر ${mKey}`, mStartKey, mEndKey, true));
-                createdAny = true;
-            }
-
-            if (createdAny) {
-                persistPeriodicReports();
-            }
-        }
-
-        function generateManualPeriodicReport(type) {
-            const now = new Date();
-            let rec = null;
-
-            if (type === 'daily') {
-                const todayKey = getDateKeyYMD(now);
-                rec = buildPeriodicSummaryRecord('daily', `${todayKey}_${Date.now()}`, `اليوم (${todayKey})`, todayKey, todayKey, false);
-            } else if (type === 'weekly') {
-                const wStart = getWeekStartDate(now);
-                const wStartKey = getDateKeyYMD(wStart);
-                const todayKey = getDateKeyYMD(now);
-                rec = buildPeriodicSummaryRecord('weekly', `${wStartKey}_${Date.now()}`, `الأسبوع (${wStartKey} - ${todayKey})`, wStartKey, todayKey, false);
-            } else if (type === 'monthly') {
-                const mStart = new Date(now.getFullYear(), now.getMonth(), 1);
-                const mStartKey = getDateKeyYMD(mStart);
-                const todayKey = getDateKeyYMD(now);
-                rec = buildPeriodicSummaryRecord('monthly', `${mStartKey}_${Date.now()}`, `الشهر (${mStartKey} - ${todayKey})`, mStartKey, todayKey, false);
-            }
-
-            if (rec) {
-                periodicReportsDB.unshift(rec);
-                persistPeriodicReports();
-                renderPeriodicReportsTable();
-                showToast('تم توليد التقرير الدوري المجمع بنجاح');
-            }
-        }
-
-        async function sendPeriodicToTelegram(recId) {
-            const rec = periodicReportsDB.find(p => p.id === recId);
-            if (!rec) return;
-            if (!telegramConfig.botToken || !telegramConfig.chatId) {
-                showToast('أدخل Bot Token و Chat ID في إعدادات تيليجرام أولاً', 'error');
-                return;
-            }
-            const msg = formatPeriodicReportText(rec);
-            const ok = await sendTelegramNotification(telegramConfig.botToken, telegramConfig.chatId, msg);
-            if (ok) {
-                showToast('تم إرسال التقرير الدوري عبر تيليجرام بنجاح');
-            } else {
-                showToast('تعذر الإرسال عبر تيليجرام! راجع البيانات', 'error');
-            }
-        }
-
-        function sharePeriodicToWhatsApp(recId) {
-            const rec = periodicReportsDB.find(p => p.id === recId);
-            if (!rec) return;
-            const msg = formatPeriodicReportText(rec);
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
-        function exportPeriodicCSV(recId) {
-            const rec = periodicReportsDB.find(p => p.id === recId);
-            if (!rec) return;
-
-            const headers = [
-                'نوع التقرير', 'الفترة', 'المندوب', 'عدد الزيارات', 'إجمالي الطلبيات (ج.م)', 'إجمالي التحصيلات (ج.م)'
-            ];
-            const typeName = rec.type === 'daily' ? 'يومي' : (rec.type === 'weekly' ? 'أسبوعي' : 'شهري');
-            const repEntries = Object.entries(rec.byRep || {});
-
-            const rows = repEntries.length
-                ? repEntries.map(([repName, st]) => [
-                    typeName, rec.periodLabel, repName, st.visits, st.orders, st.collections
-                  ])
-                : [[typeName, rec.periodLabel, 'الإجمالي العام', rec.totalVisits, rec.totalOrders, rec.totalCollections]];
-
-            const csvContent = '\uFEFF' + [
-                headers.join(','),
-                ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-            ].join('\n');
-
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `تقرير_${typeName}_ألفا_فيت_فارما_${rec.startIso}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('تم تصدير التقرير الدوري إلى Excel (CSV) بنجاح');
-        }
-
-        function renderPeriodicReportsTable() {
-            const tbody = document.getElementById('periodicReportsTableBody');
-            if (!tbody) return;
-
-            if (!periodicReportsDB.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400 font-bold">لا توجد تقارير دورية مولدة بعد</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = periodicReportsDB.map(rec => {
-                const badgeHtml = rec.type === 'daily'
-                    ? '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">يومي</span>'
-                    : (rec.type === 'weekly'
-                        ? '<span class="bg-sky-100 text-medical-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">أسبوعي</span>'
-                        : '<span class="bg-purple-100 text-purple-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">شهري</span>');
-
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4">${badgeHtml}</td>
-                        <td class="py-3 px-4 font-bold text-slate-800">${rec.periodLabel}</td>
-                        <td class="py-3 px-4 text-xs font-bold">
-                            <span class="text-slate-700">${rec.totalVisits} زيارة</span> •
-                            <span class="text-brand-700">طلبيات: ${Number(rec.totalOrders || 0).toLocaleString('ar-EG')} ج.م</span> •
-                            <span class="text-medical-700">تحصيل: ${Number(rec.totalCollections || 0).toLocaleString('ar-EG')} ج.م</span>
-                        </td>
-                        <td class="py-3 px-4 text-xs">
-                            ${rec.isAuto
-                                ? '<span class="text-emerald-700 font-bold"><i class="fa-solid fa-robot ml-1"></i>تلقائي بنهاية الفترة</span>'
-                                : '<span class="text-slate-500 font-bold">توليد يدوي</span>'}
-                        </td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1.5">
-                                <button type="button" onclick="sendPeriodicToTelegram('${rec.id}')" title="إرسال عبر تيليجرام" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
-                                    <i class="fa-brands fa-telegram"></i> تيليجرام
-                                </button>
-                                <button type="button" onclick="sharePeriodicToWhatsApp('${rec.id}')" title="مشاركة عبر واتساب" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
-                                    <i class="fa-brands fa-whatsapp"></i> واتساب
-                                </button>
-                                <button type="button" onclick="exportPeriodicCSV('${rec.id}')" title="تصدير Excel" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
-                                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Excel
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // --- C. Telegram Bot Settings ---
         function populateTelegramInputs() {
             document.getElementById('tgEnabledToggle').checked = !!telegramConfig.enabled;
             document.getElementById('tgBotToken').value = telegramConfig.botToken || '';
@@ -2592,42 +2635,63 @@ ${repLines}
             }
         }
 
-        // --- D. Reps Management (Multi-Gov Assignment, Region/Title, Password, Confirmed Delete) ---
-        function renderNewRepGovCheckboxes() {
-            const container = document.getElementById('newRepGovsContainer');
-            if (!container) return;
-            const govs = getAllGovernorateNames();
-            container.innerHTML = govs.map((g, idx) => `
-                <label class="inline-flex items-center gap-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 px-3 py-1.5 rounded-xl cursor-pointer text-xs font-bold text-slate-800">
-                    <input type="checkbox" name="newRepGovCheckbox" value="${g}" ${idx === 0 ? 'checked' : ''} class="accent-brand-600 w-4 h-4">
-                    <span>${g}</span>
-                </label>
-            `).join('');
+        function populateGovManagementSelects() {
+            const allGovs = Object.keys(governorateRoutesDB);
+
+            const newRepGovsBox = document.getElementById('newRepGovsContainer');
+            if (newRepGovsBox) {
+                const checkedVals = Array.from(newRepGovsBox.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+                newRepGovsBox.innerHTML = allGovs.map((g, idx) => {
+                    const isChecked = checkedVals.length ? checkedVals.includes(g) : (idx === 0);
+                    return `
+                        <label class="inline-flex items-center gap-2 bg-white border border-slate-300 px-3 py-2 rounded-xl cursor-pointer text-xs font-bold text-slate-800 hover:border-brand-500">
+                            <input type="checkbox" name="newRepGovCb" value="${g}" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-brand-600">
+                            <span>${g}</span>
+                        </label>
+                    `;
+                }).join('');
+            }
+
+            const routeTargetGovSel = document.getElementById('routeTargetGovSelect');
+            if (routeTargetGovSel) {
+                const prevTarget = routeTargetGovSel.value;
+                routeTargetGovSel.innerHTML = allGovs.map(g => `<option value="${g}">${g}</option>`).join('');
+                if (prevTarget && allGovs.includes(prevTarget)) routeTargetGovSel.value = prevTarget;
+            }
+
+            const adminCustGovSel = document.getElementById('adminCustGov');
+            if (adminCustGovSel) {
+                const prevAdminGov = adminCustGovSel.value;
+                adminCustGovSel.innerHTML = allGovs.map(g => `<option value="${g}">${g}</option>`).join('');
+                if (prevAdminGov && allGovs.includes(prevAdminGov)) adminCustGovSel.value = prevAdminGov;
+                onAdminCustGovChange();
+            }
         }
 
         function toggleAllNewRepGovs() {
-            const boxes = Array.from(document.querySelectorAll('input[name="newRepGovCheckbox"]'));
-            const allChecked = boxes.every(b => b.checked);
-            boxes.forEach(b => b.checked = !allChecked);
+            const cbs = Array.from(document.querySelectorAll('input[name="newRepGovCb"]'));
+            if (!cbs.length) return;
+            const allChecked = cbs.every(cb => cb.checked);
+            cbs.forEach(cb => { cb.checked = !allChecked; });
         }
 
         document.getElementById('addRepForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const fullName = document.getElementById('newRepFullName').value.trim();
-            const regionTitle = document.getElementById('newRepRegionTitle').value.trim();
+            const regionTitle = document.getElementById('newRepRegionTitle').value.trim() || 'مندوب مبيعات';
             const username = document.getElementById('newRepUsername').value.trim();
             const password = document.getElementById('newRepPassword').value.trim();
-            const assignedGovernorates = Array.from(document.querySelectorAll('input[name="newRepGovCheckbox"]:checked')).map(cb => cb.value);
+            const selectedGovs = Array.from(document.querySelectorAll('input[name="newRepGovCb"]:checked')).map(cb => cb.value);
 
-            if (!fullName || !regionTitle || !username || !password) return;
-
-            if (assignedGovernorates.length === 0) {
-                showToast('يرجى اختيار محافظة واحدة على الأقل للمندوب', 'error');
-                return;
-            }
+            if (!fullName || !username || !password) return;
 
             if (usersDB.some(u => u.username.toLowerCase() === username.toLowerCase())) {
                 showToast('اسم المستخدم موجود بالفعل', 'error');
+                return;
+            }
+
+            if (!selectedGovs.length) {
+                showToast('يرجى تخصيص محافظة واحدة على الأقل للمندوب', 'error');
                 return;
             }
 
@@ -2638,14 +2702,14 @@ ${repLines}
                 username,
                 password,
                 role: 'rep',
-                assignedGovernorates
+                assignedGovernorates: selectedGovs
             });
             persistUsers();
             document.getElementById('addRepForm').reset();
-            renderNewRepGovCheckboxes();
+            populateGovManagementSelects();
             renderRepsTable();
             populateRepFilterDropdown();
-            showToast(`تم إنشاء حساب المندوب (${fullName}) وتخصيص ${assignedGovernorates.length} محافظة له`);
+            showToast(`تم إنشاء حساب المندوب (${fullName})`);
         });
 
         function updateUserPassword(userId) {
@@ -2665,18 +2729,17 @@ ${repLines}
         }
 
         function openEditRepGovsModal(userId) {
-            const user = usersDB.find(u => u.id === userId);
-            if (!user) return;
+            const target = usersDB.find(u => u.id === userId);
+            if (!target) return;
             editingRepId = userId;
-            document.getElementById('editRepGovsName').textContent = `${user.fullName} (${user.regionTitle || 'مندوب'})`;
+            document.getElementById('editRepModalName').textContent = `المندوب: ${target.fullName}`;
 
-            const container = document.getElementById('editRepGovsCheckboxes');
-            const allGovs = getAllGovernorateNames();
-            const currentAssigned = Array.isArray(user.assignedGovernorates) ? user.assignedGovernorates : [];
+            const allGovs = Object.keys(governorateRoutesDB);
+            const currentGovs = Array.isArray(target.assignedGovernorates) ? target.assignedGovernorates : [];
 
-            container.innerHTML = allGovs.map(g => `
-                <label class="flex items-center gap-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 p-2.5 rounded-xl cursor-pointer text-xs font-bold text-slate-800">
-                    <input type="checkbox" name="editRepGovItem" value="${g}" ${currentAssigned.includes(g) ? 'checked' : ''} class="accent-brand-600 w-4 h-4">
+            document.getElementById('editRepGovsCheckboxes').innerHTML = allGovs.map(g => `
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl cursor-pointer text-xs font-bold text-slate-800">
+                    <input type="checkbox" name="editRepGovCb" value="${g}" ${currentGovs.includes(g) ? 'checked' : ''} class="w-4 h-4 accent-brand-600">
                     <span>${g}</span>
                 </label>
             `).join('');
@@ -2691,64 +2754,73 @@ ${repLines}
 
         function saveEditedRepGovs() {
             if (!editingRepId) return;
-            const user = usersDB.find(u => u.id === editingRepId);
-            if (!user) return;
-
-            const selected = Array.from(document.querySelectorAll('input[name="editRepGovItem"]:checked')).map(cb => cb.value);
-            if (selected.length === 0) {
-                showToast('يجب اختيار محافظة واحدة على الأقل للمندوب', 'error');
+            const checked = Array.from(document.querySelectorAll('input[name="editRepGovCb"]:checked')).map(cb => cb.value);
+            if (!checked.length) {
+                showToast('اختر محافظة واحدة على الأقل', 'error');
                 return;
             }
-
-            user.assignedGovernorates = selected;
-            persistUsers();
-            renderRepsTable();
-            if (currentUser && currentUser.id === user.id) {
-                currentUser.assignedGovernorates = selected;
-                populateGovernorateDropdownsForUser(currentUser);
+            const target = usersDB.find(u => u.id === editingRepId);
+            if (target) {
+                target.assignedGovernorates = checked;
+                persistUsers();
+                renderRepsTable();
+                if (currentUser && currentUser.id === target.id) {
+                    currentUser.assignedGovernorates = [...checked];
+                    populateGovernorateDropdownsForUser(currentUser);
+                }
+                showToast(`تم تحديث المحافظات المخصصة لـ (${target.fullName})`);
             }
             closeEditRepGovsModal();
-            showToast(`تم تحديث المحافظات المخصصة للمندوب (${user.fullName})`);
         }
 
         function openDeleteRepConfirmModal(userId) {
             if (userId === 'u_admin') return;
             const target = usersDB.find(u => u.id === userId);
             if (!target) return;
+            pendingDeleteRepId = userId;
+            const repHistCount = reportsDB.filter(r => r.repUsername === target.username).length;
+            document.getElementById('deleteRepConfirmText').textContent =
+                `هل أنت متأكد من حذف حساب المندوب (${target.fullName})؟ يمتلك هذا المندوب (${repHistCount}) تقرير مسجل في السجل.`;
 
-            document.getElementById('deleteRepTargetName').textContent = target.fullName;
-            const btn = document.getElementById('confirmDeleteRepBtn');
-            btn.onclick = () => {
-                usersDB = usersDB.filter(u => u.id !== userId);
+            document.getElementById('confirmDeleteRepBtn').onclick = () => {
+                usersDB = usersDB.filter(u => u.id !== pendingDeleteRepId);
                 persistUsers();
                 renderRepsTable();
                 populateRepFilterDropdown();
                 closeDeleteRepModal();
-                showToast(`تم حذف حساب (${target.fullName}) مع الاحتفاظ بسجل تقاريره التاريخية`);
+                showToast(`تم حذف حساب (${target.fullName}) مع الإبقاء على تقاريره التاريخية`);
             };
-            document.getElementById('confirmDeleteRepModal').classList.remove('hidden');
+
+            document.getElementById('deleteRepConfirmModal').classList.remove('hidden');
         }
 
         function closeDeleteRepModal() {
-            document.getElementById('confirmDeleteRepModal').classList.add('hidden');
+            pendingDeleteRepId = null;
+            document.getElementById('deleteRepConfirmModal').classList.add('hidden');
         }
 
         function renderRepsTable() {
             const tbody = document.getElementById('repsTableBody');
             if (!tbody) return;
             tbody.innerHTML = usersDB.map(u => {
-                const govs = Array.isArray(u.assignedGovernorates) ? u.assignedGovernorates : [];
-                const govBadges = govs.length
-                    ? govs.map(g => `<span class="inline-block bg-emerald-50 text-brand-800 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-md ml-1 mb-1">${g}</span>`).join('')
-                    : '<span class="text-xs text-rose-600 font-bold">غير مخصص</span>';
-
+                const govList = Array.isArray(u.assignedGovernorates) && u.assignedGovernorates.length
+                    ? u.assignedGovernorates.join('، ')
+                    : 'كل المحافظات';
                 return `
                     <tr class="hover:bg-slate-50 align-top">
                         <td class="py-3 px-4">
                             <div class="font-bold text-slate-800">${u.fullName}</div>
-                            <div class="text-[11px] text-slate-500 font-semibold">${u.regionTitle || (u.role === 'admin' ? 'إدارة' : 'مندوب')}</div>
+                            <div class="text-[11px] text-slate-500">${u.regionTitle || ''}</div>
                         </td>
                         <td class="py-3 px-4 font-mono text-slate-700" dir="ltr">${u.username}</td>
+                        <td class="py-3 px-4 max-w-xs">
+                            <div class="text-xs font-semibold text-brand-800">${govList}</div>
+                            ${u.role === 'rep' ? `
+                                <button type="button" onclick="openEditRepGovsModal('${u.id}')" class="mt-1 text-[11px] font-bold text-medical-700 hover:underline">
+                                    <i class="fa-solid fa-pen-to-square ml-0.5"></i> تعديل المحافظات
+                                </button>
+                            ` : ''}
+                        </td>
                         <td class="py-3 px-4">
                             <div class="inline-flex items-center gap-1.5">
                                 <input type="text" id="pwd_input_${u.id}" value="${u.password}" dir="ltr" class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-mono text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
@@ -2757,15 +2829,12 @@ ${repLines}
                                 </button>
                             </div>
                         </td>
-                        <td class="py-3 px-4 max-w-xs">
-                            <div>${govBadges}</div>
-                            ${u.role === 'rep' ? `
-                                <button type="button" onclick="openEditRepGovsModal('${u.id}')" class="mt-1 text-[11px] font-extrabold text-medical-700 hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-pen-to-square"></i> تعديل المحافظات
-                                </button>
-                            ` : ''}
+                        <td class="py-3 px-4">
+                            ${u.role === 'admin'
+                                ? '<span class="bg-amber-100 text-amber-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">إدارة (Admin)</span>'
+                                : '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">مندوب</span>'}
                         </td>
-                        <td class="py-3 px-4 text-center">
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
                             ${u.id !== 'u_admin'
                                 ? `<button type="button" onclick="openDeleteRepConfirmModal('${u.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg text-xs font-bold transition">حذف</button>`
                                 : '<span class="text-xs text-slate-400">أساسي</span>'}
@@ -2779,119 +2848,83 @@ ${repLines}
             const sel = document.getElementById('filterRepSelect');
             if (!sel) return;
             const prev = sel.value;
-            const repMap = new Map();
-            usersDB.filter(u => u.role === 'rep').forEach(r => repMap.set(r.username, r.fullName));
-            reportsDB.forEach(rep => {
-                if (rep.repUsername && !repMap.has(rep.repUsername)) {
-                    repMap.set(rep.repUsername, `${rep.repName} (سجل تاريخي)`);
-                }
-            });
-
+            const reps = usersDB.filter(u => u.role === 'rep');
             sel.innerHTML = '<option value="ALL">كل المناديب</option>' +
-                Array.from(repMap.entries()).map(([uname, fname]) => `<option value="${uname}">${fname}</option>`).join('');
+                reps.map(r => `<option value="${r.username}">${r.fullName}</option>`).join('');
             if (prev) sel.value = prev;
         }
 
-        // --- E. Governorates & Routes Management ---
-        function populateGovManagementSelects() {
-            const allGovs = getAllGovernorateNames();
-            const addRouteGovSel = document.getElementById('addRouteGovSelect');
-            const adminCustGovSel = document.getElementById('adminCustGov');
-
-            if (addRouteGovSel) {
-                const prev = addRouteGovSel.value;
-                addRouteGovSel.innerHTML = allGovs.map(g => `<option value="${g}">${g}</option>`).join('');
-                if (prev && allGovs.includes(prev)) addRouteGovSel.value = prev;
-            }
-
-            if (adminCustGovSel) {
-                const prev = adminCustGovSel.value;
-                adminCustGovSel.innerHTML = allGovs.map(g => `<option value="${g}">${g}</option>`).join('');
-                if (prev && allGovs.includes(prev)) adminCustGovSel.value = prev;
-            }
-        }
-
-        document.getElementById('addGovernorateForm').addEventListener('submit', function (e) {
+        // Governorates & Routes Admin Handlers
+        document.getElementById('addGovForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const govName = document.getElementById('newGovNameInput').value.trim();
             if (!govName) return;
 
             if (governorateRoutesDB[govName]) {
-                showToast('هذه المحافظة موجودة بالفعل', 'error');
+                showToast('هذه المحافظة مسجلة بالفعل', 'error');
                 return;
             }
 
             governorateRoutesDB[govName] = ['أخرى'];
             persistGovRoutes();
             document.getElementById('newGovNameInput').value = '';
-
             populateGovManagementSelects();
-            renderNewRepGovCheckboxes();
-            renderGovRoutesOverview();
-            onAdminCustGovChange();
             if (currentUser) populateGovernorateDropdownsForUser(currentUser);
-            showToast(`تمت إضافة (${govName}) بنجاح`);
+            renderGovRoutesOverview();
+            showToast(`تمت إضافة محافظة (${govName})`);
         });
 
         document.getElementById('addRouteForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            const govName = document.getElementById('addRouteGovSelect').value;
+            const targetGov = document.getElementById('routeTargetGovSelect').value;
             const routeName = document.getElementById('newRouteNameInput').value.trim();
-            if (!govName || !routeName) return;
+            if (!targetGov || !routeName) return;
 
-            if (!governorateRoutesDB[govName]) {
-                governorateRoutesDB[govName] = ['أخرى'];
-            }
-
-            if (governorateRoutesDB[govName].includes(routeName)) {
-                showToast('خط السير موجود بالفعل داخل هذه المحافظة', 'error');
+            if (!governorateRoutesDB[targetGov]) governorateRoutesDB[targetGov] = ['أخرى'];
+            if (governorateRoutesDB[targetGov].includes(routeName)) {
+                showToast('خط السير موجود بالفعل في هذه المحافظة', 'error');
                 return;
             }
 
-            const otherIdx = governorateRoutesDB[govName].indexOf('أخرى');
-            if (otherIdx !== -1) {
-                governorateRoutesDB[govName].splice(otherIdx, 0, routeName);
+            const otherIdx = governorateRoutesDB[targetGov].indexOf('أخرى');
+            if (otherIdx >= 0) {
+                governorateRoutesDB[targetGov].splice(otherIdx, 0, routeName);
             } else {
-                governorateRoutesDB[govName].push(routeName);
+                governorateRoutesDB[targetGov].push(routeName);
             }
 
             persistGovRoutes();
             document.getElementById('newRouteNameInput').value = '';
-            renderGovRoutesOverview();
+            onGovernorateChange();
             onAdminCustGovChange();
-            if (currentUser && document.getElementById('governorateSelect').value === govName) {
-                onGovernorateChange();
-            }
-            showToast(`تمت إضافة خط السير (${routeName}) إلى ${govName}`);
+            renderGovRoutesOverview();
+            showToast(`تمت إضافة خط السير (${routeName}) إلى ${targetGov}`);
         });
 
         function renderGovRoutesOverview() {
             const grid = document.getElementById('govRoutesOverviewGrid');
             if (!grid) return;
-
-            grid.innerHTML = Object.entries(governorateRoutesDB).map(([gov, routes]) => {
-                const cleanRoutes = routes.filter(r => r !== 'أخرى');
+            const govEntries = Object.entries(governorateRoutesDB);
+            grid.innerHTML = govEntries.map(([gov, routes]) => {
+                const visibleRoutes = routes.filter(r => r !== 'أخرى');
                 return `
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <strong class="text-xs sm:text-sm font-black text-brand-800">${gov}</strong>
-                            <span class="text-[11px] font-bold bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full">${cleanRoutes.length} خط</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                        <div class="font-extrabold text-sm text-slate-800 flex items-center justify-between">
+                            <span>${gov}</span>
+                            <span class="text-[11px] bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full font-bold">${visibleRoutes.length} خط</span>
                         </div>
-                        <div class="flex flex-wrap gap-1">
-                            ${cleanRoutes.length
-                                ? cleanRoutes.map(r => `<span class="text-[11px] bg-white border border-slate-200 text-slate-700 font-semibold px-2 py-0.5 rounded-md">${r}</span>`).join('')
-                                : '<span class="text-[11px] text-slate-400">لا توجد خطوط سير مضافة بعد</span>'}
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            ${visibleRoutes.map(r => `<span class="text-[11px] bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-lg font-semibold">${r}</span>`).join('')}
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // --- F. Customers Admin Management ---
+        // Approved Customers Admin Management
         function onAdminCustGovChange() {
             const gov = document.getElementById('adminCustGov').value;
             const routeSel = document.getElementById('adminCustRoute');
-            if (!routeSel) return;
             const routes = governorateRoutesDB[gov] || ['أخرى'];
             routeSel.innerHTML = routes.map(r => `<option value="${r}">${r}</option>`).join('');
         }
@@ -2912,15 +2945,14 @@ ${repLines}
                 route,
                 name,
                 clientType,
-                phone,
-                approved: true
+                phone
             });
             persistCustomers();
             document.getElementById('adminCustName').value = '';
             document.getElementById('adminCustPhone').value = '';
             renderCustomersAdminTable();
             refreshCustomerDropdown();
-            showToast(`تمت إضافة العميل (${name})`);
+            showToast(`تم اعتماد وإضافة العميل (${name})`);
         });
 
         function deleteCustomerRecord(custId) {
@@ -2935,7 +2967,7 @@ ${repLines}
             const tbody = document.getElementById('customersAdminTableBody');
             if (!tbody) return;
             if (!customersDB.length) {
-                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">لا يوجد عملاء معتمدون مسجلون حالياً</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">لا يوجد عملاء معتمدون مسجلون بعد</td></tr>';
                 return;
             }
             tbody.innerHTML = customersDB.map(c => `
@@ -2952,12 +2984,14 @@ ${repLines}
             `).join('');
         }
 
-        // Initial Boot: Always starts logged out on Login Screen
+        // Initial Boot: Always starts logged out on Login Screen + Connects Firebase Cloud DB
         window.addEventListener('DOMContentLoaded', () => {
             currentUser = null;
             loadPersistedDatabases();
             populateGovManagementSelects();
-            onAdminCustGovChange();
+            renderGovRoutesOverview();
+            updatePendingNavBadge();
+            initSharedCloudDatabase();
         });
     </script>
 </body>
